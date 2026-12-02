@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Step through a Corvid vs championship Quackle game, with both engines' choices at a key decision." />
+    <meta name="color-scheme" content="dark light" />
+    <title>Corvid | Game Replays</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="replay.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">CORVID · GAME REPLAYS</div>
+        <h1 id="replay-title">Game replay</h1>
+        <p id="replay-subtitle">Loading…</p>
+      </div>
+      <div class="top-actions" aria-label="Page controls">
+        <select id="example-select" class="button button-ghost" aria-label="Choose example game"></select>
+        <button id="theme-toggle" class="button button-ghost" type="button">Light mode</button>
+        <a class="button button-ghost" href="index.html">Back to game</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-card" aria-label="Game board">
+        <div class="board-heading">
+          <div>
+            <span class="section-label" id="step-label">MOVE 0</span>
+            <h2 id="turn-title">Start</h2>
+          </div>
+          <div class="replay-nav" aria-label="Replay controls">
+            <button id="first" class="button button-ghost" type="button" aria-label="First move">«</button>
+            <button id="prev" class="button button-ghost" type="button" aria-label="Previous">◀</button>
+            <button id="next" class="button" type="button" aria-label="Next">▶</button>
+            <button id="last" class="button button-ghost" type="button" aria-label="Last move">»</button>
+            <button id="jump-key" class="button key-button" type="button">Key decision</button>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <div id="board" class="board" role="grid" aria-label="15 by 15 word board"></div>
+        </div>
+        <div class="legend" aria-label="Premium square legend">
+          <span><i class="legend-swatch dl"></i>Double letter</span>
+          <span><i class="legend-swatch tl"></i>Triple letter</span>
+          <span><i class="legend-swatch dw"></i>Double word</span>
+          <span><i class="legend-swatch tw"></i>Triple word</span>
+          <span><i class="legend-swatch new"></i>Tiles just played</span>
+          <span class="kbd-hint">← → to step</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel score-panel">
+          <div class="section-label">SCORE</div>
+          <div id="scoreboard" class="scoreboard"></div>
+          <div class="meta-row"><span>Tiles in bag</span><strong id="bag-count">0</strong></div>
+        </section>
+
+        <section class="panel" id="note-panel">
+          <div class="section-label" id="note-label">WHAT'S HAPPENING</div>
+          <div id="note" class="note"></div>
+        </section>
+
+        <section class="panel" id="decision-panel" hidden>
+          <div class="section-label">KEY DECISION · SAME RACK, TWO ENGINES</div>
+          <div id="decision"></div>
+        </section>
+
+        <section class="panel rack-panel">
+          <div class="rack-heading">
+            <div>
+              <div class="section-label">RACKS</div>
+              <h3 id="rack-player">To move</h3>
+            </div>
+          </div>
+          <div id="racks"></div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="section-label">MOVES</div>
+          <ol id="history" class="history replay-history"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <span id="footer-note">Positions and moves come from Corvid's evaluation tools; the lexicon is the training lexicon, not this demo's word list.</span>
+    </footer>
+
+    <script type="module" src="replay.js"></script>
+  </body>
+</html>

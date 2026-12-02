@@ -411,7 +411,7 @@ class Trainer:
             cfg.selfplay.full_search_probability, cfg.selfplay.fast_simulations,
             cfg.selfplay.full_simulations, cfg.selfplay.td_lambda,
             cfg.selfplay.explore_epsilon, bool(cfg.model.q_head), cfg.selfplay.luck_samples,
-            bool(cfg.model.win_head),
+            bool(cfg.model.win_head), cfg.selfplay.opponent_luck,
         ) for i in range(cfg.selfplay.games_per_iteration)]
         started = time.perf_counter()
         results = executor.map("selfplay", tasks, self._progress("self-play"))

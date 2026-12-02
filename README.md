@@ -4,7 +4,7 @@
 
 **Scrabble** is a Java 17 word-board game engine with full board validation and scoring, exact dictionary lookup, a bounded TCP dictionary service, automated tests, and a browser-playable multiplayer adaptation.
 
-**Playable demo:** [RackZero browser demo](https://willnguyen228.github.io/RackZero/)
+**Playable demo:** [Corvid browser demo](https://willnguyen228.github.io/RackZero/) (play against agents, or open **Game replays** to step through Corvid vs championship Quackle games)
 
 The browser demo is deployed from `docs/` to GitHub Pages on pushes to `main`.
 

@@ -463,6 +463,22 @@ class TdLambdaTest(unittest.TestCase):
         mc = td_lambda_targets(spreads, players, q, final, 1.0, luck)
         np.testing.assert_allclose(mc[0], 0.30 - 0.10)
 
+    def test_opponent_luck_targets_by_hand(self):
+        from rackzero.workers import td_lambda_targets
+
+        spreads, players = [0.0, -10.0, 5.0, -20.0], [0, 1, 0, 1]
+        q, final = [0.1, 0.2, 0.3, -0.4], np.array([130.0, 100.0])
+        luck = [None, 0.05, 0.1, None]
+        own = td_lambda_targets(spreads, players, q, final, 0.5, luck)
+        both = td_lambda_targets(spreads, players, q, final, 0.5, luck, opponent_luck=True)
+        # Ply 0 gains the opponent's luck at ply 1 (+5 points); later plies are unchanged
+        # (ply 1's opponent turn 2 carries luck 0.1 -> ply 1 gains +10 points).
+        np.testing.assert_allclose(both[0], own[0] + 0.05)
+        np.testing.assert_allclose(both[1], own[1] + 0.10)
+        np.testing.assert_allclose(both[2:], own[2:])
+        # Off by default.
+        np.testing.assert_allclose(td_lambda_targets(spreads, players, q, final, 0.5, luck), own)
+
 
 @unittest.skipUnless(HAS_LEARNING, "Install the learning extra")
 class QHeadTest(Quiet):

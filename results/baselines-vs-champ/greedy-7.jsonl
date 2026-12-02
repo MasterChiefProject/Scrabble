@@ -1,0 +1,12 @@
+{"agent": "greedy", "seed": 70007, "seat": 0, "score": 397.0, "opp": 409.0, "margin": -12.0}
+{"agent": "greedy", "seed": 70007, "seat": 1, "score": 380.0, "opp": 441.0, "margin": -61.0}
+{"agent": "greedy", "seed": 70008, "seat": 0, "score": 508.0, "opp": 426.0, "margin": 82.0}
+{"agent": "greedy", "seed": 70008, "seat": 1, "score": 357.0, "opp": 439.0, "margin": -82.0}
+{"agent": "greedy", "seed": 70009, "seat": 0, "score": 462.0, "opp": 459.0, "margin": 3.0}
+{"agent": "greedy", "seed": 70009, "seat": 1, "score": 359.0, "opp": 384.0, "margin": -25.0}
+{"agent": "greedy", "seed": 70010, "seat": 0, "score": 422.0, "opp": 493.0, "margin": -71.0}
+{"agent": "greedy", "seed": 70010, "seat": 1, "score": 426.0, "opp": 586.0, "margin": -160.0}
+{"agent": "greedy", "seed": 70011, "seat": 0, "score": 318.0, "opp": 580.0, "margin": -262.0}
+{"agent": "greedy", "seed": 70011, "seat": 1, "score": 419.0, "opp": 406.0, "margin": 13.0}
+{"agent": "greedy", "seed": 70012, "seat": 0, "score": 394.0, "opp": 467.0, "margin": -73.0}
+{"agent": "greedy", "seed": 70012, "seat": 1, "score": 344.0, "opp": 464.0, "margin": -120.0}

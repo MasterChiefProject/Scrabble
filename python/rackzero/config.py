@@ -97,6 +97,11 @@ class SelfPlayConfig:
     # its average over this many resampled draws from the same pool, and remove the
     # difference from the TD(lambda) target. 0 = off.
     luck_samples: int = 0
+    # Also remove the opponent's draw luck (computed on the opponent's turn i + 1,
+    # zero-mean given the mover's information) from the target at turn i.
+    # Requires luck_samples > 0. Cut target noise ~40% in variance at lambda 0.7
+    # (scripts/target_noise.py, results/signal/noise.json).
+    opponent_luck: bool = False
 
     def __post_init__(self):
         _positive_int("selfplay", "games_per_iteration", self.games_per_iteration)
@@ -116,6 +121,10 @@ class SelfPlayConfig:
         _finite("selfplay", "td_lambda", self.td_lambda, 0, 1)
         _finite("selfplay", "explore_epsilon", self.explore_epsilon, 0, 1)
         _positive_int("selfplay", "luck_samples", self.luck_samples, 0)
+        if not isinstance(self.opponent_luck, bool):
+            raise ValueError("selfplay.opponent_luck must be true or false")
+        if self.opponent_luck and self.luck_samples <= 0:
+            raise ValueError("selfplay.opponent_luck requires selfplay.luck_samples > 0")
         if self.full_search_probability <= 0:
             raise ValueError("selfplay.full_search_probability must be positive")
         if self.full_search_probability < 1 and self.fast_simulations is None:

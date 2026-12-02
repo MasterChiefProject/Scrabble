@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Playable browser adaptation of the MasterChiefProject Java Scrabble rules engine."
+      content="Corvid: play Scrabble against agents, and replay games of the Corvid self-play model against championship Quackle."
     />
     <meta name="color-scheme" content="dark light" />
-    <title>Scrabble | Browser Demo</title>
+    <title>Corvid | Scrabble</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="topbar">
       <div>
-        <div class="eyebrow">SCRABBLE ENGINES</div>
-        <h1>Scrabble</h1>
-        <p>Play locally with friends or challenge Scrabble agents</p>
+        <div class="eyebrow">SCRABBLE AI</div>
+        <h1>Corvid</h1>
+        <p>Play locally with friends, challenge Scrabble agents, or replay Corvid's games</p>
       </div>
       <div class="top-actions" aria-label="Page controls">
         <button id="theme-toggle" class="button button-ghost" type="button">
@@ -35,6 +35,7 @@
           Agents vs agents
         </button>
         <button id="new-game" class="button" type="button">New game</button>
+        <a class="button" href="replay.html">Game replays</a>
       </div>
     </header>
 
@@ -187,6 +188,8 @@
             <option value="greedy">Greedy agent</option>
             <option value="dp">DP agent (approximate lookahead)</option>
             <option value="quackle" disabled>Quackle static (local server required)</option>
+            <option value="corvid" disabled>Corvid (local server required)</option>
+            <option value="champ" disabled>Quackle championship (local server required)</option>
             <option value="agents">Agents vs agents</option>
             <option value="dqn" disabled>DQN (local trained checkpoint required)</option>
           </select>
@@ -199,6 +202,8 @@
               <option value="dp">DP (approximate lookahead)</option>
               <option value="quackle" disabled>Quackle static (local server required)</option>
               <option value="dqn" disabled>DQN (local trained checkpoint required)</option>
+              <option value="corvid" disabled>Corvid (local server required)</option>
+              <option value="champ" disabled>Quackle championship (local server required)</option>
             </select>
           </label>
           <label class="field">
@@ -208,10 +213,13 @@
               <option value="dp" selected>DP (approximate lookahead)</option>
               <option value="quackle" disabled>Quackle static (local server required)</option>
               <option value="dqn" disabled>DQN (local trained checkpoint required)</option>
+              <option value="corvid" disabled>Corvid (local server required)</option>
+              <option value="champ" disabled>Quackle championship (local server required)</option>
             </select>
           </label>
         </div>
         <p id="quackle-state" class="help">Quackle requires the local native-engine server. Checking availability...</p>
+        <p id="native-state" class="help">Checking for Corvid and Quackle championship...</p>
         <p id="dqn-state" class="help">Checking for a local DQN checkpoint...</p>
         <p class="help">
           You move first against agents. Greedy maximizes immediate points. DP

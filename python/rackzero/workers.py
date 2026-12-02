@@ -167,6 +167,7 @@ class SelfPlayTask:
     q_head: bool = False
     luck_samples: int = 0
     win_head: bool = False
+    opponent_luck: bool = False
 
 
 def td_win_targets(players, win_taken, final_scores, lam: float) -> list[float]:
@@ -192,7 +193,7 @@ def td_win_targets(players, win_taken, final_scores, lam: float) -> list[float]:
 
 
 def td_lambda_targets(spreads, players, q_taken, final_scores, lam: float,
-                      luck=None) -> list[float]:
+                      luck=None, opponent_luck: bool = False) -> list[float]:
     """TD(lambda) spread-to-go targets (/ 100) for every ply of a finished game.
 
     For ply i by player p (spread s_i before the move), with j = i + 2 its next
@@ -201,6 +202,8 @@ def td_lambda_targets(spreads, players, q_taken, final_scores, lam: float,
     and G_i = final spread - s_i on the last own turn. Q_j is the acting network's
     estimate for the move played at j (Monte Carlo when it is unknown); L_j (/ 100)
     is how much better the rack drawn for turn j is than an average draw.
+    With ``opponent_luck`` the opponent's draw luck for turn i + 1 (luck[i + 1],
+    from the opponent's view) is added back too: + 100 * L_{i+1}.
     """
     n = len(spreads)
     returns = [0.0] * n
@@ -214,6 +217,9 @@ def td_lambda_targets(spreads, players, q_taken, final_scores, lam: float,
             returns[i] = spreads[j] - spreads[i] + later
         else:
             returns[i] = float(final_scores[p] - final_scores[1 - p]) - spreads[i]
+        if (opponent_luck and luck is not None and i + 1 < n and players[i + 1] != p
+                and luck[i + 1] is not None):
+            returns[i] += 100 * luck[i + 1]
     return [g / 100 for g in returns]
 
 
@@ -407,7 +413,8 @@ def play_selfplay_game(ctx: WorkerContext, task: SelfPlayTask) -> dict:
             record["margin"] = np.float32(margin)
         if task.q_head:
             for record, target in zip(records, td_lambda_targets(
-                    spreads, players, q_taken, scores, task.td_lambda, luck)):
+                    spreads, players, q_taken, scores, task.td_lambda, luck,
+                    task.opponent_luck)):
                 record["q_target"] = np.float32(target)
                 record["q_weight"] = np.float32(1.0)
             for record, target in zip(records, td_win_targets(

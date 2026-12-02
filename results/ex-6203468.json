@@ -1,0 +1,1043 @@
+{
+ "seed": 6203468,
+ "pos_checkpoint": "runs/tdxwin-20261127-170251/checkpoints/iteration_0045.pt",
+ "play_checkpoint": "runs/tdxwin-20261127-170251/checkpoints/iteration_0050.pt",
+ "quackle_seconds": 20,
+ "ours": 0,
+ "start": {
+  "board": [
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "..............."
+  ],
+  "racks": [
+   "AFLLOQS",
+   "ELNORSU"
+  ],
+  "scores": [
+   0,
+   0
+  ],
+  "bag": 86,
+  "to_move": 0
+ },
+ "plies": [
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "H4 FALLS 24",
+   "kind": "place",
+   "score": 24,
+   "rack": "AFLLOQS",
+   "leave": "OQ",
+   "after": {
+    "board": [
+     "...............",
+     "...............",
+     "...............",
+     ".......F.......",
+     ".......A.......",
+     ".......L.......",
+     ".......L.......",
+     ".......S.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "BHINOQZ",
+     "ELNORSU"
+    ],
+    "scores": [
+     24,
+     0
+    ],
+    "bag": 81,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "4H (F)LEURONS 74",
+   "kind": "place",
+   "score": 74,
+   "rack": "ELNORSU",
+   "leave": "",
+   "after": {
+    "board": [
+     "...............",
+     "...............",
+     "...............",
+     ".......FLEURONS",
+     ".......A.......",
+     ".......L.......",
+     ".......L.......",
+     ".......S.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "BHINOQZ",
+     "AAEFOSW"
+    ],
+    "scores": [
+     24,
+     74
+    ],
+    "bag": 74,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "K3 Q(U)IZ 44",
+   "kind": "place",
+   "score": 44,
+   "rack": "BHINOQZ",
+   "leave": "BHNO",
+   "after": {
+    "board": [
+     "...............",
+     "...............",
+     "..........Q....",
+     ".......FLEURONS",
+     ".......A..I....",
+     ".......L..Z....",
+     ".......L.......",
+     ".......S.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "BHNORTY",
+     "AAEFOSW"
+    ],
+    "scores": [
+     68,
+     74
+    ],
+    "bag": 71,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "3M WAE 26",
+   "kind": "place",
+   "score": 26,
+   "rack": "AAEFOSW",
+   "leave": "AFOS",
+   "after": {
+    "board": [
+     "...............",
+     "...............",
+     "..........Q.WAE",
+     ".......FLEURONS",
+     ".......A..I....",
+     ".......L..Z....",
+     ".......L.......",
+     ".......S.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "BHNORTY",
+     "AFHOOOS"
+    ],
+    "scores": [
+     68,
+     100
+    ],
+    "bag": 68,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "N1 BR(AN)NY 38",
+   "kind": "place",
+   "score": 38,
+   "rack": "BHNORTY",
+   "leave": "HOT",
+   "after": {
+    "board": [
+     ".............B.",
+     ".............R.",
+     "..........Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..Y.",
+     ".......L.......",
+     ".......S.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "GHOORRT",
+     "AFHOOOS"
+    ],
+    "scores": [
+     106,
+     100
+    ],
+    "bag": 64,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "1L HO(B)O 39",
+   "kind": "place",
+   "score": 39,
+   "rack": "AFHOOOS",
+   "leave": "AFOS",
+   "after": {
+    "board": [
+     "...........HOBO",
+     ".............R.",
+     "..........Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..Y.",
+     ".......L.......",
+     ".......S.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "GHOORRT",
+     "AACFOST"
+    ],
+    "scores": [
+     106,
+     139
+    ],
+    "bag": 61,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "O6 ORTHO 29",
+   "kind": "place",
+   "score": 29,
+   "rack": "GHOORRT",
+   "leave": "GR",
+   "after": {
+    "board": [
+     "...........HOBO",
+     ".............R.",
+     "..........Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..YO",
+     ".......L......R",
+     ".......S......T",
+     "..............H",
+     "..............O",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "DEEGPRV",
+     "AACFOST"
+    ],
+    "scores": [
+     135,
+     139
+    ],
+    "bag": 56,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "H1 CAT(FALLS) 39",
+   "kind": "place",
+   "score": 39,
+   "rack": "AACFOST",
+   "leave": "AFOS",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......A.....R.",
+     ".......T..Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..YO",
+     ".......L......R",
+     ".......S......T",
+     "..............H",
+     "..............O",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "DEEGPRV",
+     "AEFOSTV"
+    ],
+    "scores": [
+     135,
+     178
+    ],
+    "bag": 53,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "N10 PREED 38",
+   "kind": "place",
+   "score": 38,
+   "rack": "DEEGPRV",
+   "leave": "GV",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......A.....R.",
+     ".......T..Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..YO",
+     ".......L......R",
+     ".......S......T",
+     "..............H",
+     ".............PO",
+     ".............R.",
+     ".............E.",
+     ".............E.",
+     ".............D.",
+     "..............."
+    ],
+    "racks": [
+     "AEGIOUV",
+     "AEFOSTV"
+    ],
+    "scores": [
+     173,
+     178
+    ],
+    "bag": 48,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "O13 FAV 35",
+   "kind": "place",
+   "score": 35,
+   "rack": "AEFOSTV",
+   "leave": "EOST",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......A.....R.",
+     ".......T..Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..YO",
+     ".......L......R",
+     ".......S......T",
+     "..............H",
+     ".............PO",
+     ".............R.",
+     ".............E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AEGIOUV",
+     "DEEOSTY"
+    ],
+    "scores": [
+     173,
+     213
+    ],
+    "bag": 45,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "11I VIGOU(R) 20",
+   "kind": "place",
+   "score": 20,
+   "rack": "AEGIOUV",
+   "leave": "AE",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......A.....R.",
+     ".......T..Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..YO",
+     ".......L......R",
+     ".......S......T",
+     "..............H",
+     ".............PO",
+     "........VIGOUR.",
+     ".............E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AAADEET",
+     "DEEOSTY"
+    ],
+    "scores": [
+     193,
+     213
+    ],
+    "bag": 40,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "12J TOY 27",
+   "kind": "place",
+   "score": 27,
+   "rack": "DEEOSTY",
+   "leave": "DEES",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......A.....R.",
+     ".......T..Q.WAE",
+     ".......FLEURONS",
+     ".......A..I..N.",
+     ".......L..Z..YO",
+     ".......L......R",
+     ".......S......T",
+     "..............H",
+     ".............PO",
+     "........VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AAADEET",
+     "CDEEGJS"
+    ],
+    "scores": [
+     193,
+     240
+    ],
+    "bag": 37,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "I2 DE(L)TA 17",
+   "kind": "place",
+   "score": 17,
+   "rack": "AAADEET",
+   "leave": "AAE",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......AD....R.",
+     ".......TE.Q.WAE",
+     ".......FLEURONS",
+     ".......AT.I..N.",
+     ".......LA.Z..YO",
+     ".......L......R",
+     ".......S......T",
+     "..............H",
+     ".............PO",
+     "........VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AAEEIIU",
+     "CDEEGJS"
+    ],
+    "scores": [
+     210,
+     240
+    ],
+    "bag": 33,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "8J DEJEC(T) 24",
+   "kind": "place",
+   "score": 24,
+   "rack": "CDEEGJS",
+   "leave": "GS",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......AD....R.",
+     ".......TE.Q.WAE",
+     ".......FLEURONS",
+     ".......AT.I..N.",
+     ".......LA.Z..YO",
+     ".......L......R",
+     ".......S.DEJECT",
+     "..............H",
+     ".............PO",
+     "........VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AAEEIIU",
+     "BEGKS??"
+    ],
+    "scores": [
+     210,
+     264
+    ],
+    "bag": 28,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "exchange AAEEIIU",
+   "kind": "exchange",
+   "score": 0,
+   "rack": "AAEEIIU",
+   "leave": "",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......AD....R.",
+     ".......TE.Q.WAE",
+     ".......FLEURONS",
+     ".......AT.I..N.",
+     ".......LA.Z..YO",
+     ".......L......R",
+     ".......S.DEJECT",
+     "..............H",
+     ".............PO",
+     "........VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "ILNRTTW",
+     "BEGKS??"
+    ],
+    "scores": [
+     210,
+     264
+    ],
+    "bag": 28,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "10J KEG 46",
+   "kind": "place",
+   "score": 46,
+   "rack": "BEGKS??",
+   "leave": "BS??",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......AD....R.",
+     ".......TE.Q.WAE",
+     ".......FLEURONS",
+     ".......AT.I..N.",
+     ".......LA.Z..YO",
+     ".......L......R",
+     ".......S.DEJECT",
+     "..............H",
+     ".........KEG.PO",
+     "........VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "ILNRTTW",
+     "BEGMS??"
+    ],
+    "scores": [
+     210,
+     310
+    ],
+    "bag": 25,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "8C TWIRL(S) 13",
+   "kind": "place",
+   "score": 13,
+   "rack": "ILNRTTW",
+   "leave": "NT",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......AD....R.",
+     ".......TE.Q.WAE",
+     ".......FLEURONS",
+     ".......AT.I..N.",
+     ".......LA.Z..YO",
+     ".......L......R",
+     "..TWIRLS.DEJECT",
+     "..............H",
+     ".........KEG.PO",
+     "........VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "ADEINNT",
+     "BEGMS??"
+    ],
+    "scores": [
+     223,
+     310
+    ],
+    "bag": 20,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "E4 GaMB(I)ErS 94",
+   "kind": "place",
+   "score": 94,
+   "rack": "BEGMS??",
+   "leave": "",
+   "after": {
+    "board": [
+     ".......C...HOBO",
+     ".......AD....R.",
+     ".......TE.Q.WAE",
+     "....G..FLEURONS",
+     "....a..AT.I..N.",
+     "....M..LA.Z..YO",
+     "....B..L......R",
+     "..TWIRLS.DEJECT",
+     "....E.........H",
+     "....r....KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "ADEINNT",
+     "AIIMNUX"
+    ],
+    "scores": [
+     223,
+     404
+    ],
+    "bag": 13,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "D1 NIDATE 27",
+   "kind": "place",
+   "score": 27,
+   "rack": "ADEINNT",
+   "leave": "N",
+   "after": {
+    "board": [
+     "...N...C...HOBO",
+     "...I...AD....R.",
+     "...D...TE.Q.WAE",
+     "...AG..FLEURONS",
+     "...Ta..AT.I..N.",
+     "...EM..LA.Z..YO",
+     "....B..L......R",
+     "..TWIRLS.DEJECT",
+     "....E.........H",
+     "....r....KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AEIINRS",
+     "AIIMNUX"
+    ],
+    "scores": [
+     250,
+     404
+    ],
+    "bag": 7,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "C2 AI 12",
+   "kind": "place",
+   "score": 12,
+   "rack": "AIIMNUX",
+   "leave": "IMNUX",
+   "after": {
+    "board": [
+     "...N...C...HOBO",
+     "..AI...AD....R.",
+     "..ID...TE.Q.WAE",
+     "...AG..FLEURONS",
+     "...Ta..AT.I..N.",
+     "...EM..LA.Z..YO",
+     "....B..L......R",
+     "..TWIRLS.DEJECT",
+     "....E.........H",
+     "....r....KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AEIINRS",
+     "IMNNPUX"
+    ],
+    "scores": [
+     250,
+     416
+    ],
+    "bag": 5,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "B2 RAISIN 26",
+   "kind": "place",
+   "score": 26,
+   "rack": "AEIINRS",
+   "leave": "E",
+   "after": {
+    "board": [
+     "...N...C...HOBO",
+     ".RAI...AD....R.",
+     ".AID...TE.Q.WAE",
+     ".I.AG..FLEURONS",
+     ".S.Ta..AT.I..N.",
+     ".I.EM..LA.Z..YO",
+     ".N..B..L......R",
+     "..TWIRLS.DEJECT",
+     "....E.........H",
+     "....r....KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AEEIOU",
+     "IMNNPUX"
+    ],
+    "scores": [
+     276,
+     416
+    ],
+    "bag": 0,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "A4 MIXUP 77",
+   "kind": "place",
+   "score": 77,
+   "rack": "IMNNPUX",
+   "leave": "NN",
+   "after": {
+    "board": [
+     "...N...C...HOBO",
+     ".RAI...AD....R.",
+     ".AID...TE.Q.WAE",
+     "MI.AG..FLEURONS",
+     "IS.Ta..AT.I..N.",
+     "XI.EM..LA.Z..YO",
+     "UN..B..L......R",
+     "P.TWIRLS.DEJECT",
+     "....E.........H",
+     "....r....KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AEEIOU",
+     "NN"
+    ],
+    "scores": [
+     276,
+     493
+    ],
+    "bag": 0,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "10C OU(R)IE 6",
+   "kind": "place",
+   "score": 6,
+   "rack": "AEEIOU",
+   "leave": "AE",
+   "after": {
+    "board": [
+     "...N...C...HOBO",
+     ".RAI...AD....R.",
+     ".AID...TE.Q.WAE",
+     "MI.AG..FLEURONS",
+     "IS.Ta..AT.I..N.",
+     "XI.EM..LA.Z..YO",
+     "UN..B..L......R",
+     "P.TWIRLS.DEJECT",
+     "....E.........H",
+     "..OUrIE..KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AE",
+     "NN"
+    ],
+    "scores": [
+     282,
+     493
+    ],
+    "bag": 0,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "quackle",
+   "move": "2B (RAI)N 4",
+   "kind": "place",
+   "score": 4,
+   "rack": "NN",
+   "leave": "N",
+   "after": {
+    "board": [
+     "...N...C...HOBO",
+     ".RAIN..AD....R.",
+     ".AID...TE.Q.WAE",
+     "MI.AG..FLEURONS",
+     "IS.Ta..AT.I..N.",
+     "XI.EM..LA.Z..YO",
+     "UN..B..L......R",
+     "P.TWIRLS.DEJECT",
+     "....E.........H",
+     "..OUrIE..KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "AE",
+     "N"
+    ],
+    "scores": [
+     282,
+     497
+    ],
+    "bag": 0,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "ours",
+   "move": "F6 EA(R) 16",
+   "kind": "place",
+   "score": 16,
+   "rack": "AE",
+   "leave": "",
+   "after": {
+    "board": [
+     "...N...C...HOBO",
+     ".RAIN..AD....R.",
+     ".AID...TE.Q.WAE",
+     "MI.AG..FLEURONS",
+     "IS.Ta..AT.I..N.",
+     "XI.EME.LA.Z..YO",
+     "UN..BA.L......R",
+     "P.TWIRLS.DEJECT",
+     "....E.........H",
+     "..OUrIE..KEG.PO",
+     "....S...VIGOUR.",
+     ".........TOY.E.",
+     ".............EF",
+     ".............DA",
+     "..............V"
+    ],
+    "racks": [
+     "",
+     "N"
+    ],
+    "scores": [
+     299,
+     496
+    ],
+    "bag": 0,
+    "to_move": 1
+   }
+  }
+ ],
+ "key": {
+  "ply": 0,
+  "rack": "AFLLOQS",
+  "bag": 86,
+  "scores": [
+   0,
+   0
+  ],
+  "player": 0,
+  "pos_checkpoint_move": "H4 FALLS 24",
+  "ours": [
+   {
+    "move": "H4 FALLS 24",
+    "q": -3.7,
+    "win": 0.495
+   },
+   {
+    "move": "8D FALLS 24",
+    "q": -3.8,
+    "win": 0.496
+   },
+   {
+    "move": "H4 FOALS 24",
+    "q": -5.9,
+    "win": 0.489
+   },
+   {
+    "move": "H7 FALL 14",
+    "q": -6.0,
+    "win": 0.482
+   },
+   {
+    "move": "H6 FALL 14",
+    "q": -6.0,
+    "win": 0.482
+   },
+   {
+    "move": "8D FOALS 24",
+    "q": -6.2,
+    "win": 0.489
+   }
+  ],
+  "quackle": [
+   {
+    "move": "exchange AFLOQ",
+    "equity": 22.5
+   }
+  ]
+ },
+ "final": [
+  299,
+  496
+ ],
+ "ours_won": false,
+ "truncated": false
+}

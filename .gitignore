@@ -42,3 +42,8 @@ __pycache__/
 
 # Independently licensed upstream source checkouts
 /third_party/quackle/
+
+# Local copies too large or not ours to publish
+/dqn/*.pt
+/results/explain/*magpie_leaves.csv
+/results/signal/*.model.pt

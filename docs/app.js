@@ -81,13 +81,19 @@ let quackleReady = false;
 let quackleChecked = false;
 let dqnModel = null;
 let dqnChecked = false;
+// Server-side agents (scripts/corvid_server.py): endpoint and availability.
+const NATIVE = {
+  corvid: { url: "/api/corvid/move", ready: false },
+  champ: { url: "/api/champ/move", ready: false }
+};
+let nativeChecked = false;
 
 function isAgentTurn() {
   return state && currentAgent(state) !== null && !state.gameOver;
 }
 
 function agentName(opponent = currentAgent(state)) {
-  return { dp: "DP", greedy: "Greedy", quackle: "Quackle", dqn: "DQN" }[opponent] || "Agent";
+  return { dp: "DP", greedy: "Greedy", quackle: "Quackle", dqn: "DQN", corvid: "Corvid", champ: "Quackle Champion" }[opponent] || "Agent";
 }
 
 function cancelAgent() {
@@ -119,6 +125,13 @@ function scheduleAgentTurn() {
       return;
     }
   }
+  if (NATIVE[currentAgent(state)]) {
+    if (!nativeChecked) return;
+    if (!NATIVE[currentAgent(state)].ready) {
+      failAgent(`${agentName()} is unavailable. Open the game through python scripts/corvid_server.py`);
+      return;
+    }
+  }
   if (currentAgent(state) === "dqn") {
     if (!dqnChecked) return;
     if (!dqnModel) {
@@ -144,16 +157,24 @@ function startAgentTurn() {
   setStatus(`${agentName()} is thinking…`);
   const id = ++agentRequest;
   const position = { board: state.board, rack: currentPlayer(state).rack, bagSize: state.bag.length };
-  if (currentAgent(state) === "quackle") {
+  if (currentAgent(state) === "quackle" || NATIVE[currentAgent(state)]) {
+    const native = NATIVE[currentAgent(state)];
+    const body = native ? {
+      ...position,
+      scores: [currentPlayer(state).score, state.players[1 - state.currentPlayer].score],
+      opponentRackSize: state.players[1 - state.currentPlayer].rack.length,
+      scorelessTurns: state.scorelessTurns,
+      turn: state.history.length
+    } : position;
     nativeRequest = new AbortController();
-    fetch("/api/quackle/move", {
+    fetch(native ? native.url : "/api/quackle/move", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(position),
+      body: JSON.stringify(body),
       signal: nativeRequest.signal
     }).then(async response => {
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || `Quackle server returned HTTP ${response.status}`);
+      if (!response.ok) throw new Error(data.error || `${agentName()} server returned HTTP ${response.status}`);
       receiveAgentResult({ ...data, id });
     }).catch(error => {
       if (id !== agentRequest) return;
@@ -240,6 +261,27 @@ async function checkQuackle() {
   }
   quackleChecked = true;
   document.querySelectorAll('option[value="quackle"]').forEach(option => { option.disabled = !quackleReady; });
+  renderAll();
+}
+
+async function checkNativeAgents() {
+  const element = document.getElementById("native-state");
+  try {
+    const response = await fetch("/api/agents", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    NATIVE.corvid.ready = data.corvid?.available === true;
+    NATIVE.champ.ready = data.champ?.available === true;
+    element.textContent = `Corvid ${NATIVE.corvid.ready ? "connected" : "unavailable"}; `
+      + `Quackle championship ${NATIVE.champ.ready ? `connected (${data.champ.seconds} s per move)` : "unavailable"}. `
+      + "Both play this page's word list.";
+  } catch {
+    element.textContent = "Corvid and Quackle championship need the local server: python scripts/corvid_server.py";
+  }
+  nativeChecked = true;
+  Object.entries(NATIVE).forEach(([name, agent]) => {
+    document.querySelectorAll(`option[value="${name}"]`).forEach(option => { option.disabled = !agent.ready; });
+  });
   renderAll();
 }
 
@@ -485,7 +527,7 @@ function renderStats() {
   bagCountElement.textContent = state.bag.length;
   scorelessElement.textContent = `${state.scorelessTurns} / ${MAX_SCORELESS_TURNS}`;
   turnTitleElement.textContent = state.gameOver ? "Game over" : `${player.name}'s turn`;
-  if (["greedy", "dp", "quackle", "dqn"].includes(state.opponent)) turnTitleElement.textContent += ` · vs ${agentName(state.opponent)}`;
+  if (["greedy", "dp", "quackle", "dqn", "corvid", "champ"].includes(state.opponent)) turnTitleElement.textContent += ` · vs ${agentName(state.opponent)}`;
   if (state.opponent === "agents") {
     turnTitleElement.textContent += ` · ${state.agents.map(agent => agentName(agent)).join(" vs ")}`;
   }
@@ -734,7 +776,7 @@ function closeNewGameDialog() {
 
 function updatePlayerNameFields() {
   const match = opponentElement.value === "agents";
-  const againstAgent = ["greedy", "dp", "quackle", "dqn", "agents"].includes(opponentElement.value);
+  const againstAgent = ["greedy", "dp", "quackle", "dqn", "corvid", "champ", "agents"].includes(opponentElement.value);
   agentMatchFields.hidden = !match;
   agentSelectors.forEach(select => { select.disabled = !match; });
   playerCountElement.disabled = againstAgent;
@@ -759,7 +801,7 @@ function startConfiguredGame(event) {
   const count = Number(playerCountElement.value);
   const names = playerNameFields.slice(0, count).map(input => input.value);
   try {
-    if (!["human", "greedy", "dp", "quackle", "dqn", "agents"].includes(opponentElement.value)) {
+    if (!["human", "greedy", "dp", "quackle", "dqn", "corvid", "champ", "agents"].includes(opponentElement.value)) {
       throw new Error("That opponent is not implemented yet.");
     }
     const normalized = normalizePlayerNames(names);
@@ -767,7 +809,7 @@ function startConfiguredGame(event) {
     nextState.opponent = opponentElement.value;
     if (nextState.opponent === "agents") {
       const agents = agentSelectors.map(select => select.value);
-      if (!agents.every(agent => ["greedy", "dp", "quackle", "dqn"].includes(agent))) {
+      if (!agents.every(agent => ["greedy", "dp", "quackle", "dqn", "corvid", "champ"].includes(agent))) {
         throw new Error("Choose an implemented agent for both players.");
       }
       nextState.agents = agents;
@@ -775,6 +817,11 @@ function startConfiguredGame(event) {
     }
     if ((nextState.opponent === "quackle" || nextState.agents?.includes("quackle")) && !quackleReady) {
       throw new Error("Quackle requires the local native-engine server.");
+    }
+    for (const [name, agent] of Object.entries(NATIVE)) {
+      if ((nextState.opponent === name || nextState.agents?.includes(name)) && !agent.ready) {
+        throw new Error(`${agentName(name)} requires the local server (python scripts/corvid_server.py).`);
+      }
     }
     if ((nextState.opponent === "dqn" || nextState.agents?.includes("dqn")) && !dqnModel) {
       throw new Error("DQN requires a compatible trained checkpoint from the local server.");
@@ -833,6 +880,9 @@ retryAgentButton.addEventListener("click", () => {
     quackleChecked = false;
     quackleReady = false;
     checkQuackle();
+  } else if (NATIVE[currentAgent(state)]) {
+    nativeChecked = false;
+    checkNativeAgents();
   } else if (currentAgent(state) === "dqn") {
     dqnChecked = false;
     checkDQN();
@@ -855,3 +905,4 @@ initializeState();
 loadDictionary();
 checkQuackle();
 checkDQN();
+checkNativeAgents();

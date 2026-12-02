@@ -100,6 +100,7 @@ h3 { margin: 4px 0 0; font-size: 17px; }
 }
 .button:hover:not(:disabled) { transform: translateY(-1px); }
 .button:disabled { opacity: .42; cursor: not-allowed; }
+a.button { text-decoration: none; display: inline-flex; align-items: center; }
 .button-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
 
 .layout {
