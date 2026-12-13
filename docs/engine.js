@@ -297,7 +297,7 @@ export function commitMove(state, placements, dictionary) {
   usedRackIndexes.forEach(index => player.rack.splice(index, 1));
   player.score += result.score;
   refillRack(state, player);
-  state.history.push({ type: "move", player: player.name, words: result.words, score: result.score, bingo: result.bingo });
+  state.history.push({ type: "move", player: player.name, words: result.words, score: result.score, bingo: result.bingo, tiles: placements.length });
   state.scorelessTurns = result.score === 0 ? state.scorelessTurns + 1 : 0;
   completeTurn(state, player);
   return result;

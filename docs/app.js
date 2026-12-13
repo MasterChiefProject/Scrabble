@@ -82,8 +82,8 @@ let quackleChecked = false;
 let dqnModel = null;
 let dqnChecked = false;
 // Server-side agents (scripts/corvid_server.py): endpoint and availability.
+// Corvid itself runs in the browser (docs/corvid.js, agent worker).
 const NATIVE = {
-  corvid: { url: "/api/corvid/move", ready: false },
   champ: { url: "/api/champ/move", ready: false }
 };
 let nativeChecked = false;
@@ -157,6 +157,15 @@ function startAgentTurn() {
   setStatus(`${agentName()} is thinking…`);
   const id = ++agentRequest;
   const position = { board: state.board, rack: currentPlayer(state).rack, bagSize: state.bag.length };
+  if (currentAgent(state) === "corvid") {
+    Object.assign(position, {
+      scores: [currentPlayer(state).score, state.players[1 - state.currentPlayer].score],
+      opponentRackSize: state.players[1 - state.currentPlayer].rack.length,
+      scorelessTurns: state.scorelessTurns,
+      turn: state.history.length,
+      lastOpponent: lastEvent(state, state.players[1 - state.currentPlayer].name)
+    });
+  }
   if (currentAgent(state) === "quackle" || NATIVE[currentAgent(state)]) {
     const native = NATIVE[currentAgent(state)];
     const body = native ? {
@@ -205,6 +214,21 @@ function startAgentTurn() {
   } catch (error) {
     failAgent(error.message);
   }
+}
+
+// The opponent's latest public event, as Corvid's network sees it.
+function lastEvent(game, name) {
+  for (let i = game.history.length - 1; i >= 0; i -= 1) {
+    const entry = game.history[i];
+    if (entry.player !== name) continue;
+    if (entry.type === "move") {
+      const played = Number.isInteger(entry.tiles) ? entry.tiles : (entry.bingo ? 7 : 2);
+      return { score: entry.score, exchangeCount: 0, played };
+    }
+    if (entry.type === "exchange") return { score: 0, exchangeCount: entry.count, played: 0 };
+    return { score: 0, exchangeCount: 0, played: 0 };
+  }
+  return null;
 }
 
 function receiveAgentResult(data) {
@@ -270,13 +294,11 @@ async function checkNativeAgents() {
     const response = await fetch("/api/agents", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    NATIVE.corvid.ready = data.corvid?.available === true;
     NATIVE.champ.ready = data.champ?.available === true;
-    element.textContent = `Corvid ${NATIVE.corvid.ready ? "connected" : "unavailable"}; `
-      + `Quackle championship ${NATIVE.champ.ready ? `connected (${data.champ.seconds} s per move)` : "unavailable"}. `
-      + "Both play this page's word list.";
+    element.textContent = `Quackle championship ${NATIVE.champ.ready ? `connected (${data.champ.seconds} s per move)` : "unavailable"}; `
+      + "it plays this page's word list.";
   } catch {
-    element.textContent = "Corvid and Quackle championship need the local server: python scripts/corvid_server.py";
+    element.textContent = "Quackle championship needs the local server: python scripts/corvid_server.py";
   }
   nativeChecked = true;
   Object.entries(NATIVE).forEach(([name, agent]) => {
@@ -288,9 +310,21 @@ async function checkNativeAgents() {
 async function checkDQN() {
   dqnModel = null;
   try {
-    const response = await fetch("/api/dqn/model", { cache: "no-store" });
-    if (response.status === 404) {
-      dqnStateElement.textContent = "DQN needs a trained checkpoint and the local Quackle server.";
+    let response = null;
+    try {
+      response = await fetch("/api/dqn/model", { cache: "no-store" });
+      if (!(response.headers.get("content-type") || "").includes("json")) response = null;
+    } catch {
+      response = null;
+    }
+    if (!response || response.status === 404) {
+      // Static site: the trained checkpoint shipped with the page (docs/models/dqn.json).
+      const fallback = await fetch("models/dqn.json");
+      if (!fallback.ok) throw new Error(`HTTP ${fallback.status}`);
+      const data = await fallback.json();
+      dqnModel = validateModel(data);
+      dqnStateElement.textContent = `DQN loaded in your browser: ${data.episodes} training episodes, ${data.updates} updates `
+        + "(trained on an earlier word list). Training amount is not a strength guarantee.";
     } else {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
@@ -307,7 +341,10 @@ async function checkDQN() {
   }
   dqnChecked = true;
   agentWorker?.postMessage({ type: "dqn-model", model: dqnModel });
-  document.querySelectorAll('option[value="dqn"]').forEach(option => { option.disabled = !dqnModel; });
+  document.querySelectorAll('option[value="dqn"]').forEach(option => {
+    option.disabled = !dqnModel;
+    option.textContent = dqnModel ? "DQN (runs in your browser)" : "DQN (unavailable)";
+  });
   renderAll();
 }
 
@@ -824,7 +861,7 @@ function startConfiguredGame(event) {
       }
     }
     if ((nextState.opponent === "dqn" || nextState.agents?.includes("dqn")) && !dqnModel) {
-      throw new Error("DQN requires a compatible trained checkpoint from the local server.");
+      throw new Error("The DQN model could not be loaded.");
     }
     cancelAgent();
     state = nextState;

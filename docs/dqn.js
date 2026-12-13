@@ -29,21 +29,38 @@ function cellsFeatures(board) {
   return features;
 }
 
+// Schema 1 (the original DQN): 5-bit letter code + blank flag per cell.
+const LEGACY_STATE_SIZE = 1382;
+const LEGACY_ACTION_SIZE = 1408;
+const LEGACY_HIDDEN = [64, 32, 1];
+
+function legacyCellsFeatures(board) {
+  const features = [];
+  for (const row of board) {
+    for (const tile of row) {
+      const code = tile ? LETTERS.indexOf(tile.letter) + 1 : 0;
+      for (let bit = 0; bit < 5; bit += 1) features.push((code >> bit) & 1);
+      features.push(Number(Boolean(tile?.blank)));
+    }
+  }
+  return features;
+}
+
 function rackCounts(rack) {
   const counts = Array(27).fill(0);
   for (const tile of rack) counts[LETTERS.indexOf(tile.letter)] += 1;
   return counts;
 }
 
-export function encodeState(position) {
+export function encodeState(position, cells = cellsFeatures) {
   return [
-    ...cellsFeatures(position.board), ...rackCounts(position.rack).map(n => n / 7),
+    ...cells(position.board), ...rackCounts(position.rack).map(n => n / 7),
     position.scores[0] / 1000, position.scores[1] / 1000,
     position.bagSize / 100, position.opponentRackSize / 7, position.scorelessTurns / 6
   ];
 }
 
-export function encodeAction(position, action) {
+export function encodeAction(position, action, cells = cellsFeatures) {
   const board = Array.from({ length: 15 }, () => Array(15).fill(null));
   const leave = rackCounts(position.rack);
   const exchanged = Array(27).fill(0);
@@ -60,13 +77,34 @@ export function encodeAction(position, action) {
     }
   }
   return [
-    ...cellsFeatures(board), ...leave.map(n => n / 7), ...exchanged.map(n => n / 7),
+    ...cells(board), ...leave.map(n => n / 7), ...exchanged.map(n => n / 7),
     ...["place", "exchange", "pass"].map(kind => Number(action.kind === kind)),
     (action.score || 0) / 100
   ];
 }
 
+function validateLegacyModel(model) {
+  if (model.state_size !== LEGACY_STATE_SIZE || model.action_size !== LEGACY_ACTION_SIZE
+    || !Number.isInteger(model.episodes) || model.episodes < 1
+    || !Number.isInteger(model.updates) || model.updates < 1
+    || !Array.isArray(model.layers) || model.layers.length !== LEGACY_HIDDEN.length) {
+    throw new Error("Incompatible schema-1 DQN checkpoint.");
+  }
+  let input = LEGACY_STATE_SIZE + LEGACY_ACTION_SIZE;
+  for (const [index, layer] of model.layers.entries()) {
+    const output = LEGACY_HIDDEN[index];
+    if (!Array.isArray(layer.bias) || layer.bias.length !== output
+      || !Array.isArray(layer.weight) || layer.weight.length !== output
+      || !layer.weight.every(row => Array.isArray(row) && row.length === input && row.every(Number.isFinite))) {
+      throw new Error("Invalid DQN network weights.");
+    }
+    input = output;
+  }
+  return model;
+}
+
 export function validateModel(model) {
+  if (model?.schema === 1) return validateLegacyModel(model);
   if (model?.schema !== 3 || model.state_size !== STATE_SIZE || model.action_size !== ACTION_SIZE
     || !Number.isInteger(model.episodes) || model.episodes < 1
     || !Number.isInteger(model.updates) || model.updates < 1
@@ -106,8 +144,9 @@ export function qValue(model, state, action) {
     values = dense(values, layer, i < model.layers.length - 1);
   });
   if (!Number.isFinite(values[0])) throw new Error("Nonfinite DQN output.");
-  // The network is a residual on top of the immediate score feature (Python QNetwork).
-  return values[0] + action.at(-1);
+  // Schema 3: the network is a residual on top of the immediate score feature (Python
+  // QNetwork). Schema 1 outputs Q directly.
+  return model.schema === 1 ? values[0] : values[0] + action.at(-1);
 }
 
 // Mirrors Python Candidates.top_indexes: highest scores first, then place/exchange/pass.
@@ -130,11 +169,12 @@ export function createDQNAgent(dictionary, model) {
   validateModel(model);
   const generate = createCandidateGenerator(dictionary);
   return position => {
-    const state = encodeState(position);
+    const cells = model.schema === 1 ? legacyCellsFeatures : cellsFeatures;
+    const state = encodeState(position, cells);
     const actions = topCandidates(generate(position), model.top_candidates);
     let best = null, bestValue = -Infinity;
     for (const action of actions) {
-      const value = qValue(model, state, encodeAction(position, action));
+      const value = qValue(model, state, encodeAction(position, action, cells));
       if (value > bestValue) {
         best = action;
         bestValue = value;

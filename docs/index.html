@@ -188,10 +188,10 @@
             <option value="greedy">Greedy agent</option>
             <option value="dp">DP agent (approximate lookahead)</option>
             <option value="quackle" disabled>Quackle static (local server required)</option>
-            <option value="corvid" disabled>Corvid (local server required)</option>
+            <option value="corvid">Corvid (neural network, runs in your browser)</option>
             <option value="champ" disabled>Quackle championship (local server required)</option>
             <option value="agents">Agents vs agents</option>
-            <option value="dqn" disabled>DQN (local trained checkpoint required)</option>
+            <option value="dqn" disabled>DQN (loading…)</option>
           </select>
         </label>
         <div id="agent-match-fields" hidden>
@@ -201,8 +201,8 @@
               <option value="greedy">Greedy</option>
               <option value="dp">DP (approximate lookahead)</option>
               <option value="quackle" disabled>Quackle static (local server required)</option>
-              <option value="dqn" disabled>DQN (local trained checkpoint required)</option>
-              <option value="corvid" disabled>Corvid (local server required)</option>
+              <option value="dqn" disabled>DQN (loading…)</option>
+              <option value="corvid">Corvid (neural network, runs in your browser)</option>
               <option value="champ" disabled>Quackle championship (local server required)</option>
             </select>
           </label>
@@ -212,22 +212,28 @@
               <option value="greedy">Greedy</option>
               <option value="dp" selected>DP (approximate lookahead)</option>
               <option value="quackle" disabled>Quackle static (local server required)</option>
-              <option value="dqn" disabled>DQN (local trained checkpoint required)</option>
-              <option value="corvid" disabled>Corvid (local server required)</option>
+              <option value="dqn" disabled>DQN (loading…)</option>
+              <option value="corvid">Corvid (neural network, runs in your browser)</option>
               <option value="champ" disabled>Quackle championship (local server required)</option>
             </select>
           </label>
         </div>
         <p id="quackle-state" class="help">Quackle requires the local native-engine server. Checking availability...</p>
-        <p id="native-state" class="help">Checking for Corvid and Quackle championship...</p>
-        <p id="dqn-state" class="help">Checking for a local DQN checkpoint...</p>
+        <p id="native-state" class="help">Checking for Quackle championship...</p>
+        <p id="dqn-state" class="help">Loading the DQN model...</p>
         <p class="help">
           You move first against agents. Greedy maximizes immediate points. DP
           plans up to three own-rack placements, searching six candidates per
           state with memoization; it ignores draws and opponent moves, so it is
           not an exact solver. Quackle uses native static score-plus-rack-leave
           evaluation, not Monte Carlo simulation. DQN scores legal moves with a
-          Double DQN network trained off-policy against Quackle. It requires a local checkpoint.
+          Double DQN network trained off-policy against Quackle. Corvid is our
+          228k-parameter network trained from scratch by self-play: it picks the move
+          with the highest predicted spread, and with the bag empty it plays every
+          candidate out to the end. It is the network alone, without the late-game
+          solver and opponent-tile tracking of the version tested against
+          championship Quackle (43% there; 48% with the solver), and it plays this
+          page's word list. Both run in your browser.
         </p>
 
         <label class="field">
