@@ -1,16 +1,16 @@
 # Corvid
 
-[![CI](https://github.com/WillNguyen228/RackZero/actions/workflows/ci.yml/badge.svg)](https://github.com/WillNguyen228/RackZero/actions/workflows/ci.yml)
+[![CI](https://github.com/WillNguyen228/CorvidScrabble/actions/workflows/ci.yml/badge.svg)](https://github.com/WillNguyen228/CorvidScrabble/actions/workflows/ci.yml)
 
 Corvid is a Scrabble agent that learns to play from scratch by self-play. It starts from
 random weights and never sees human games, engine games or hand-made rack values. Its
 network is small, with about 227,000 parameters, and it searches only near the end of the
 game. Even so, it plays about even with Quackle's championship player.
 
-The repository is called RackZero, after the training framework. Corvid is the agent it
-produced.
+RackZero is the training framework in this repository (the `rackzero` Python package).
+Corvid is the agent it produced.
 
-**Play it:** [browser demo](https://willnguyen228.github.io/RackZero/). Play against Corvid,
+**Play it:** [browser demo](https://willnguyen228.github.io/CorvidScrabble/). Play against Corvid,
 or open **Game replays** to step through Corvid's games against championship Quackle.
 
 ## Results

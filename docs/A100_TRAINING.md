@@ -31,7 +31,7 @@ export ACCT=<your GPU account from sacctmgr>          # do not guess this
 ## 2. Put the code and dictionary on Delta
 
 The changes in this work are not committed yet. Either commit and push them
-to `https://github.com/WillNguyen228/RackZero` and `git clone` on Delta, or
+to `https://github.com/WillNguyen228/CorvidScrabble` and `git clone` on Delta, or
 copy the working tree from your machine (excluding local environments and
 outputs):
 
