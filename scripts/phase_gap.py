@@ -42,7 +42,7 @@ def phase_of(bag: int) -> str:
     return next(name for name, low, high in PHASES if low <= bag <= high)
 
 
-def _init(checkpoint, seconds, prior_weight):
+def _init(checkpoint, seconds, prior_weight, engine="quackle", magpie_seconds=10.0, objective=None):
     import torch
     torch.set_num_threads(1)
     from rackzero.checkpoints import checkpoint_config, load_checkpoint, model_from_checkpoint
@@ -56,9 +56,16 @@ def _init(checkpoint, seconds, prior_weight):
     words = lexicon_for(cfg).words
     search = replace(SearchConfig(**asdict(cfg.search)), root_selection="q",
                      q_prior_weight=prior_weight, root_noise_fraction=0.0)
+    if objective:
+        search = replace(search, q_objective=objective)
+    if engine == "magpie":
+        from rackzero.magpie import MagpieEngine
+        rival = MagpieEngine(seconds=magpie_seconds, seed=os.getpid())
+    else:
+        rival = QuackleEngine(words, sim_seconds=seconds)
     _STATE.update(model=NetworkEvaluator(model_from_checkpoint(ck, "best_model")).eval(),
                   cfg=cfg, search=search, words=words, simulator=Simulator(words),
-                  sim=QuackleEngine(words, sim_seconds=seconds), static=QuackleEngine(words))
+                  sim=rival, static=QuackleEngine(words))
 
 
 def _rollout(world, root, move, seed, max_plies=80):
@@ -99,7 +106,8 @@ def _position(task):
         ours = search.run(info, moves=legal, belief=game.belief)
         our_move = ours.moves[int(ours.selected)].move
         theirs = legal[st["sim"].choose(obs, legal)].move
-        row = {"seed": int(seed), "bag": bag, "phase": phase_of(bag), "differ": our_move != theirs}
+        row = {"seed": int(seed), "bag": bag, "phase": phase_of(bag), "differ": our_move != theirs,
+               "unmatched": int(getattr(st["sim"], "unmatched", 0))}
         if not row["differ"]:
             return row
         root = int(obs["player"])
@@ -151,12 +159,16 @@ def main():
     parser.add_argument("--seed", type=int, default=40000)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--output", required=True, help="JSONL of per-position rows")
+    parser.add_argument("--engine", choices=("quackle", "magpie"), default="quackle")
+    parser.add_argument("--magpie-seconds", type=float, default=10.0)
+    parser.add_argument("--objective", choices=("spread", "win"), help="override q_objective")
     args = parser.parse_args()
     tasks = [(args.seed + 7919 * i, args.max_ply, args.samples)
              for i in range(int(args.positions * 1.5) + 8)]
     rows, started = [], time.time()
     pool = get_context("spawn").Pool(args.workers, _init,
-                                     (args.checkpoint, args.quackle_seconds, args.prior_weight))
+                                     (args.checkpoint, args.quackle_seconds, args.prior_weight,
+                                      args.engine, args.magpie_seconds, args.objective))
     with open(args.output, "a", encoding="utf-8") as handle:
         for row in pool.imap_unordered(_position, tasks):
             if row is None:
@@ -170,7 +182,8 @@ def main():
             if len(rows) >= args.positions:
                 break
     print(f"\nFINAL: {len(rows)} positions, {args.samples} rollouts each (Quackle static "
-          f"plays both sides); positive = Quackle's championship pick is better than ours")
+          f"plays both sides); positive = the {args.engine} pick is better than ours; "
+          f"unmatched engine moves (fell back to top score): {sum(r.get('unmatched', 0) > 0 for r in rows)} rows")
     print(report(rows), flush=True)
     for worker in pool._pool:   # workers hold a JVM and Quackle processes; do not join
         worker.kill()

@@ -568,6 +568,41 @@ class QHeadTest(Quiet):
             with self.assertRaises(ValueError):
                 SearchConfig(**bad)
 
+    def test_msim_self_play(self):
+        from unittest import mock
+        calls = []
+        original = Search._msim
+
+        def spy(search, info, *args):
+            result = original(search, info, *args)
+            calls.append((int(info.observation["bag_size"]), result))
+            return result
+
+        for leaf in ("q", "margin", "equity"):
+            calls.clear()
+            trainer = Trainer(config_for(self.directory, **{
+                "model.q_head": True, "search.root_selection": "q", "search.q_prior_weight": 0.0,
+                "search.msim_lo": 20, "search.msim_candidates": 3, "search.msim_first": 2,
+                "search.msim_samples": 4, "search.msim_leaf": leaf, "search.msim_prior": 2.0,
+                "selfplay.games_per_iteration": 1}),
+                run_dir=self.directory / f"msim-{leaf}")
+            try:
+                with mock.patch.object(Search, "_msim", spy):
+                    trainer.self_play()
+            finally:
+                trainer.close()
+            self.assertTrue(calls, leaf)
+            for bag, result in calls:
+                self.assertGreaterEqual(bag, 20)
+                self.assertEqual(result.policy[result.selected], 1.0)
+                self.assertTrue(np.all(np.isfinite(result.q)))
+                self.assertLessEqual(int(result.visits.max()), 4)
+                self.assertGreaterEqual(int(result.visits[result.selected]), 2)
+        for bad in ({"msim_lo": -1}, {"msim_plies": -1}, {"msim_candidates": 1},
+                    {"msim_first": 8, "msim_samples": 4}, {"msim_leaf": "x"}, {"msim_prior": -1.0}):
+            with self.assertRaises(ValueError):
+                SearchConfig(**bad)
+
     def test_init_from_adds_a_q_head(self):
         source = Trainer(config_for(self.directory), run_dir=self.directory / "a")
         path = self.directory / "a" / "source.pt"

@@ -75,8 +75,12 @@ def parse_line(line: str) -> Move:
 
 
 class MagpieEngine:
-    def __init__(self, seconds: float | None = None, threads: int | None = None, seed: int = 0):
-        self.root = Path(os.environ.get("MAGPIE_ROOT", DEFAULT_ROOT))
+    def __init__(self, seconds: float | None = None, threads: int | None = None, seed: int = 0,
+                 leaves: str | None = None, root: str | Path | None = None):
+        # leaves: name of a leave table (data/lexica/<leaves>.klv2) to use instead of the
+        # lexicon's own, e.g. Corvid's probed leaves (scripts/corvid_leaves.py).
+        self.root = Path(root or os.environ.get("MAGPIE_ROOT", DEFAULT_ROOT))
+        self.leaves = leaves
         self.seconds = float(seconds or os.environ.get("MAGPIE_SECONDS", 10))
         self.threads = int(threads or os.environ.get("MAGPIE_THREADS", 1))
         self.rng = np.random.default_rng(seed)
@@ -107,7 +111,8 @@ class MagpieEngine:
         # needs far less, and many parallel engines would exhaust memory.
         tt = float(os.environ.get("MAGPIE_TTFRACTION", 0.005))
         self._run(f"set -lex {LEXICON} -threads {self.threads} -tlim {t:g} -pegtlim {t:g} "
-                  f"-etlim {t:g} -numplays 100 -ttfraction {tt:g}")
+                  f"-etlim {t:g} -numplays 100 -ttfraction {tt:g}"
+                  + (f" -leaves {self.leaves}" if self.leaves else ""))
 
     def _take(self, ptr) -> str:
         if not ptr:

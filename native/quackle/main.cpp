@@ -35,6 +35,9 @@
 #include <cstdio>
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
+#include <chrono>
+#include <random>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -673,12 +676,287 @@ void solveEndgame(std::istream& in, std::ostream& out, Quackle::DataManager& dat
     }
 }
 
+// ---------------------------------------------------------------------------
+// Corvid's own simulation (CSIM). Quackle is used only for the rules (placements,
+// scores, board updates); every move choice and value comes from a leave table read
+// out of Corvid's network (--leaves CSV of "leave,value", scaled by --leave-scale).
+//
+// Request: CSIM <cells> <rack> <unseen|-> <bag size> <candidates> <plies> <iterations> <seed>
+// Candidates are the <candidates> best moves by score + leave (placements, exchanges
+// when the bag holds 7+, the pass). Each iteration deals one world for all candidates
+// (opponent rack uniform from the unseen tiles, then the bag order); each candidate is
+// played, followed by <plies> replies, each side choosing by score + leave. A rollout's
+// value (mover's view) is the spread change plus each side's leave after its last move
+// (the going-out bonus instead when a player goes out with the bag empty).
+// Answer: "CSIM n", then per candidate (best static equity first) its move as a
+// --movegen line ("E <letters>" exchange, "P" pass) and "<static equity> <mean> <se>".
+struct CorvidLeaves {
+    std::unordered_map<std::string, float> value;
+    bool loaded = false;
+    double lookup(const int kept[27]) const {
+        std::string key;
+        for (int i = 0; i < kept[26]; ++i) key += '?';
+        for (int i = 0; i < 26; ++i) key.append(kept[i], static_cast<char>('A' + i));
+        if (key.empty()) return 0.0;
+        auto found = value.find(key);
+        return found == value.end() ? 0.0 : found->second;
+    }
+};
+CorvidLeaves g_leaves;
+double g_t[4] = {0, 0, 0, 0};   // CSIM_PROFILE: kibitz, option scoring, exchanges, apply
+using Clock = std::chrono::steady_clock;
+inline double since(Clock::time_point t) { return std::chrono::duration<double>(Clock::now() - t).count(); }
+
+void loadLeaves(const std::string& path, double scale) {
+    std::FILE* f = std::fopen(path.c_str(), "r");
+    if (!f) throw std::runtime_error("Cannot open leaves " + path);
+    char line[128];
+    while (std::fgets(line, sizeof line, f)) {
+        char* comma = std::strchr(line, ',');
+        if (!comma) continue;
+        *comma = '\0';
+        char* end = nullptr;
+        double v = std::strtod(comma + 1, &end);
+        if (end == comma + 1) continue;   // header
+        g_leaves.value.emplace(line, static_cast<float>(v * scale));
+    }
+    std::fclose(f);
+    g_leaves.loaded = true;
+}
+
+struct CsimContext {
+    Quackle::DataManager& data;
+    Quackle::GamePosition base;
+    int index[256];            // Quackle letter -> 0..25, blank 26, -1 otherwise
+    Quackle::Letter code[27];  // inverse
+
+    CsimContext(Quackle::DataManager& d, const Quackle::GamePosition& p) : data(d), base(p) {
+        auto* alphabet = data.alphabetParameters();
+        std::fill(index, index + 256, -1);
+        for (int l = alphabet->firstLetter(); l <= alphabet->lastLetter(); ++l) {
+            auto s = alphabet->userVisible(static_cast<Quackle::Letter>(l));
+            if (s.size() == 1 && s[0] >= 'A' && s[0] <= 'Z') {
+                index[l] = s[0] - 'A';
+                code[s[0] - 'A'] = static_cast<Quackle::Letter>(l);
+            }
+        }
+        index[QUACKLE_BLANK_MARK] = 26;
+        code[26] = QUACKLE_BLANK_MARK;
+    }
+    void counts(const Quackle::Rack& rack, int out[27]) const {
+        std::fill(out, out + 27, 0);
+        for (auto letter : rack.tiles()) {
+            int i = index[static_cast<unsigned char>(letter)];
+            if (i >= 0) ++out[i];
+        }
+    }
+    Quackle::LetterString letters(const int c[27]) const {
+        Quackle::LetterString s;
+        for (int i = 0; i < 27; ++i) for (int n = 0; n < c[i]; ++n) s += code[i];
+        return s;
+    }
+};
+
+struct Option { Quackle::Move move; int kept[27]; double equity; };
+
+// Every option of a rack on a board: placements (rules only), exchanges, the pass.
+std::vector<Option> options(CsimContext& cx, const Quackle::Board& board, const Quackle::Rack& rack,
+                            int bagSize, Quackle::Generator** genOut = nullptr) {
+    Quackle::GamePosition pos(cx.base);
+    pos.setBoard(board);
+    pos.setCurrentPlayerRack(rack, false);
+    auto t0 = Clock::now();
+    auto* gen = new Quackle::Generator(pos);
+    gen->kibitz(1000000, Quackle::Generator::CannotExchange);
+    g_t[0] += since(t0); t0 = Clock::now();
+    int have[27];
+    cx.counts(rack, have);
+    std::vector<Option> list;
+    for (const auto& move : gen->kibitzList()) {
+        if (move.action != Quackle::Move::Place) continue;
+        Option o{move, {}, 0};
+        cx.counts(rack - move, o.kept);
+        o.equity = move.score + g_leaves.lookup(o.kept);
+        list.push_back(o);
+    }
+    g_t[1] += since(t0); t0 = Clock::now();
+    if (bagSize >= 7) {
+        std::vector<int> present;
+        for (int i = 0; i < 27; ++i) if (have[i]) present.push_back(i);
+        std::vector<int> amount(present.size(), 0);   // tiles exchanged per present type
+        while (true) {
+            std::size_t t = present.size();
+            while (t > 0 && amount[t - 1] == have[present[t - 1]]) amount[--t] = 0;
+            if (t == 0) break;
+            ++amount[t - 1];
+            int out[27] = {0};
+            Option o{Quackle::Move(), {}, 0};
+            std::copy(have, have + 27, o.kept);
+            for (std::size_t k = 0; k < present.size(); ++k) {
+                out[present[k]] = amount[k];
+                o.kept[present[k]] -= amount[k];
+            }
+            o.move = Quackle::Move::createExchangeMove(cx.letters(out), false);
+            o.equity = g_leaves.lookup(o.kept);
+            list.push_back(o);
+        }
+    }
+    g_t[2] += since(t0);
+    Option pass{Quackle::Move::createPassMove(), {}, 0};
+    std::copy(have, have + 27, pass.kept);
+    pass.equity = g_leaves.lookup(pass.kept);
+    list.push_back(pass);
+    if (genOut) *genOut = gen; else delete gen;
+    return list;
+}
+
+struct Side { Quackle::Rack rack; double lastLeave = 0; };
+
+// Plays one option for side `who`; returns the points scored (the going-out bonus included)
+// and sets `over` when the game ends.
+double apply(CsimContext& cx, Quackle::Board& board, Side side[2], int who, const Option& o,
+             std::vector<Quackle::Letter>& bag, std::size_t& next, bool& over,
+             Quackle::Generator* reuse = nullptr) {
+    double points = 0;
+    auto t0 = Clock::now();
+    if (o.move.action == Quackle::Move::Place) {
+        if (reuse) {
+            reuse->makeMove(o.move, true);
+            board = reuse->position().board();
+        } else {
+            Quackle::GamePosition pos(cx.base);
+            pos.setBoard(board);
+            pos.setCurrentPlayerRack(side[who].rack, false);
+            Quackle::Generator gen(pos);
+            gen.makeMove(o.move, true);
+            board = gen.position().board();
+        }
+        points = o.move.score;
+    } else if (o.move.action == Quackle::Move::Exchange) {
+        for (auto letter : o.move.tiles()) bag.push_back(letter);
+    }
+    Quackle::LetterString kept = cx.letters(o.kept);
+    side[who].lastLeave = g_leaves.lookup(o.kept);
+    while (kept.length() < 7 && next < bag.size()) kept += bag[next++];
+    side[who].rack = Quackle::Rack(kept);
+    if (o.move.action == Quackle::Move::Place && kept.length() == 0) {
+        points += 2.0 * side[1 - who].rack.score();   // RackZero rule: out bonus = 2x their rack
+        over = true;
+    }
+    g_t[3] += since(t0);
+    return points;
+}
+
+void corvidSim(std::istream& in, std::ostream& out, Quackle::DataManager& data) {
+    if (!g_leaves.loaded) throw std::runtime_error("CSIM needs --leaves");
+    std::string cells, rackText, unseenText;
+    int bagSize, ncand, plies, iterations;
+    unsigned long long seed;
+    if (!(in >> cells >> rackText >> unseenText >> bagSize >> ncand >> plies >> iterations >> seed)
+        || cells.size() != 225 || rackText.empty() || ncand < 1 || plies < 0 || iterations < 1)
+        throw std::runtime_error("CSIM needs <cells> <rack> <unseen|-> <bag> <candidates> <plies> <iterations> <seed>");
+    if (unseenText == "-") unseenText.clear();
+    int oppSize = static_cast<int>(unseenText.size()) - bagSize;
+    if (oppSize < 0 || oppSize > 7) throw std::runtime_error("Unseen tiles do not match bag size");
+    auto* alphabet = data.alphabetParameters();
+    Quackle::Board board;
+    board.prepareEmptyBoard();
+    for (int i = 0; i < 225; ++i) {
+        if (cells[i] == '.') continue;
+        board.makeMove(Quackle::Move::createPlaceMove(
+            i / 15, i % 15, true, alphabet->encode(std::string(1, cells[i]))));
+    }
+    Quackle::PlayerList players;
+    players.push_back(Quackle::Player("A", Quackle::Player::ComputerPlayerType, 1));
+    players.push_back(Quackle::Player("B", Quackle::Player::HumanPlayerType, 2));
+    Quackle::GamePosition position(players);
+    position.incrementTurn();
+    if (!position.setCurrentPlayer(1)) throw std::runtime_error("Cannot set player");
+    position.setBoard(board);
+    Quackle::Bag emptyBag;
+    emptyBag.clear();
+    position.setBag(emptyBag);
+    Quackle::Rack rack(alphabet->encode(rackText));
+    position.setCurrentPlayerRack(rack, false);
+    position.ensureBoardIsPreparedForAnalysis();
+    CsimContext cx(data, position);
+    const Quackle::Board root = position.board();
+
+    std::vector<Option> all = options(cx, root, rack, bagSize);
+    std::stable_sort(all.begin(), all.end(), [](const Option& a, const Option& b) { return a.equity > b.equity; });
+    if (static_cast<int>(all.size()) > ncand) all.resize(ncand);
+    std::vector<Quackle::Letter> pool;
+    for (char c : unseenText) pool.push_back(alphabet->encode(std::string(1, c))[0]);
+
+    std::vector<double> sum(all.size(), 0), sq(all.size(), 0);
+    std::mt19937_64 rng(seed);
+    for (int it = 0; it < iterations; ++it) {
+        std::vector<Quackle::Letter> world = pool;
+        std::shuffle(world.begin(), world.end(), rng);
+        for (std::size_t c = 0; c < all.size(); ++c) {
+            Quackle::Board b = root;
+            Side side[2];
+            side[0].rack = rack;
+            Quackle::LetterString opp;
+            for (int k = 0; k < oppSize; ++k) opp += world[k];
+            side[1].rack = Quackle::Rack(opp);
+            std::vector<Quackle::Letter> bag(world.begin() + oppSize, world.end());
+            std::size_t next = 0;
+            bool over = false;
+            double value = apply(cx, b, side, 0, all[c], bag, next, over);
+            int who = 1;
+            for (int p = 0; p < plies && !over; ++p, who = 1 - who) {
+                int left = static_cast<int>(bag.size() - next);
+                Quackle::Generator* gen = nullptr;
+                auto replies = options(cx, b, side[who].rack, left, &gen);
+                const Option* best = &replies[0];
+                for (const auto& o : replies) if (o.equity > best->equity) best = &o;
+                double pts = apply(cx, b, side, who, *best, bag, next, over, gen);
+                delete gen;
+                value += who == 0 ? pts : -pts;
+            }
+            if (!over) value += side[0].lastLeave - side[1].lastLeave;
+            sum[c] += value;
+            sq[c] += value * value;
+        }
+    }
+    std::ostringstream answer;
+    answer << "CSIM " << all.size() << "\n";
+    for (std::size_t c = 0; c < all.size(); ++c) {
+        const auto& move = all[c].move;
+        if (move.action == Quackle::Move::Place) {
+            Quackle::MoveList single;
+            single.push_back(move);
+            std::ostringstream one;
+            writeAllPlacements(one, data, root, single);
+            std::string text = one.str();
+            std::string line = text.substr(text.find('\n') + 1);
+            if (!line.empty() && line.back() == '\n') line.pop_back();
+            answer << line;
+        } else if (move.action == Quackle::Move::Exchange) {
+            answer << "E ";
+            for (auto letter : move.tiles())
+                answer << (letter == QUACKLE_BLANK_MARK ? std::string("?") : alphabet->userVisible(letter));
+        } else {
+            answer << "P";
+        }
+        double n = iterations, mean = sum[c] / n;
+        double var = std::max(0.0, sq[c] / n - mean * mean);
+        answer << " " << all[c].equity << " " << mean << " " << std::sqrt(var / n) << "\n";
+    }
+    out << answer.str();
+    if (std::getenv("CSIM_PROFILE"))
+        std::cerr << "kibitz " << g_t[0] << " score " << g_t[1] << " exch " << g_t[2] << " apply " << g_t[3] << "\n";
+}
+
 }  // namespace
 
 int main(int argc, char* argv[]) {
     std::string lexicon = "target/quackle/demo.dawg";
     int top = 0, simSeconds = 0;
     bool serve = false, movegen = false;
+    std::string leavesPath;
+    double leaveScale = 1.0;
     try {
         bool lexiconGiven = false;
         for (int i = 1; i < argc; ++i) {
@@ -695,6 +973,12 @@ int main(int argc, char* argv[]) {
                 if (i + 1 >= argc) throw std::runtime_error("--sim needs seconds per turn");
                 simSeconds = std::atoi(argv[++i]);
                 if (simSeconds < 1 || simSeconds > 600) throw std::runtime_error("--sim must be 1..600");
+            } else if (arg == "--leaves") {
+                if (i + 1 >= argc) throw std::runtime_error("--leaves needs a CSV path");
+                leavesPath = argv[++i];
+            } else if (arg == "--leave-scale") {
+                if (i + 1 >= argc) throw std::runtime_error("--leave-scale needs a number");
+                leaveScale = std::atof(argv[++i]);
             } else if (!lexiconGiven && arg.rfind("--", 0) != 0) {
                 lexicon = arg;
                 lexiconGiven = true;
@@ -704,6 +988,12 @@ int main(int argc, char* argv[]) {
         }
         Quackle::DataManager data;
         setup(data, lexicon);
+        if (!leavesPath.empty()) {
+            loadLeaves(leavesPath, leaveScale);
+            // Corvid-sim processes: Quackle supplies rules only, so its generator ranks by
+            // score alone (no Quackle leave values anywhere in this process).
+            data.setEvaluator(new Quackle::Evaluator);
+        }
         if (!serve) {
             if (!solve(std::cin, std::cout, data, top, simSeconds, movegen)) throw std::runtime_error("Invalid position");
             return 0;
@@ -714,7 +1004,11 @@ int main(int argc, char* argv[]) {
             if (line.find_first_not_of(" \t\r") == std::string::npos) continue;
             std::istringstream in(line);
             try {
-                if (line.rfind("SOLVE ", 0) == 0) {
+                if (line.rfind("CSIM ", 0) == 0) {
+                    std::string tag;
+                    in >> tag;
+                    corvidSim(in, std::cout, data);
+                } else if (line.rfind("SOLVE ", 0) == 0) {
                     std::string tag;
                     in >> tag;
                     solveEndgame(in, std::cout, data);

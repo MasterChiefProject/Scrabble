@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 import math
+import os
 
 import numpy as np
 
@@ -72,6 +73,11 @@ class SearchConfig:
     # q_leave_bonus * Quackle's static leave value (equity - score, points) of each
     # candidate's kept tiles to its Q score in points.
     q_leave_bonus: float = 0.0
+    # q_future_scale (spread objective, no search): rank moves by
+    # score + q_future_scale * (100 * Q - score), i.e. scale the network's estimate of
+    # what happens after the move (mostly leave value) relative to its points now.
+    # 1.0 (default) is the plain Q pick.
+    q_future_scale: float = 1.0
     # Late-game search (off by default). endgame_playout: with the bag empty the
     # position is exact (the opponent's rack is the unseen tiles), so every
     # candidate is played out to the end (at most endgame_plies plies) with both
@@ -134,6 +140,58 @@ class SearchConfig:
     # tiles" (rackzero.belief.LeaveLikelihood) with this strength in 1/points;
     # 0 = every tile-consistent rack equally likely (the original).
     belief_beta: float = 0.0
+    # pegsim_bag > 0: pre-endgame simulation to the end of the game (like Quackle's and
+    # Macondo's simmers) for lo <= bag <= pegsim_bag, lo = 1, or peg_max_bag + 1 when
+    # peg_one solves the smallest bags exactly. Sampled worlds (bag contents, which fix
+    # the opponent's rack, and the draw order) are shared by every candidate (common
+    # random numbers). Each of the pegsim_candidates best candidates by the Q agent's own
+    # ranking is played; then both sides play the Q agent's move from their OWN
+    # information (no clairvoyant worst-case reply), and once the bag is empty the C++
+    # endgame solver finishes (pegsim_solver; else Q-agent play to the end).
+    # Successive halving: every candidate gets pegsim_first worlds, then the better half
+    # doubles its worlds, up to pegsim_samples. Rank: win rate + pegsim_spread_weight *
+    # final spread, each shrunk toward the network's own estimate (win head, spread + Q)
+    # with the weight of pegsim_prior worlds.
+    pegsim_bag: int = 0
+    pegsim_candidates: int = 12
+    pegsim_first: int = 16
+    pegsim_samples: int = 64
+    pegsim_prior: float = 8.0
+    pegsim_spread_weight: float = 0.0005
+    pegsim_solver: bool = True
+    # msim_lo > 0: mid-game simulation for msim_lo <= bag <= msim_hi (after the
+    # pre-endgame searches above, which take precedence). Like Quackle's and MAGPIE's
+    # simmers, but the leaf is scored by the network instead of a leave table. Each of
+    # the msim_candidates best candidates by the Q agent's own ranking is played on
+    # common sampled worlds (opponent rack from the root belief, same bag order for
+    # every candidate); then msim_plies replies, each by the Q agent of whoever is to
+    # move (from its own information), then the leaf, from the root player's view, in
+    # points: "q" = spread + 100 * Q of the Q agent's move there (predicted final
+    # spread), "margin" = the margin head's predicted final spread, "equity" = spread +
+    # heuristic rack values (rack_value; a plain-simulation baseline), "spread" =
+    # spread only. Terminal leaves use the final spread. Successive halving: every
+    # candidate gets msim_first worlds, the better half doubles, up to msim_samples.
+    # Rank: mean leaf value, shrunk toward the network's own estimate (spread + 100 Q)
+    # with the weight of msim_prior worlds (q and margin leaves only).
+    msim_lo: int = 0
+    msim_hi: int = 100
+    msim_candidates: int = 16
+    msim_first: int = 16
+    msim_samples: int = 128
+    msim_plies: int = 2
+    msim_leaf: str = "q"
+    msim_prior: float = 0.0
+    # csim_lo > 0: Corvid's own C++ simulation (rackzero.csim, the bridge's CSIM request) picks the
+    # move for csim_lo <= bag <= csim_hi, from the full legal list: csim_candidates best by
+    # score + Corvid leave (csim_leaves, x csim_scale), csim_iterations shared worlds each,
+    # csim_plies replies by score + leave. Bridge: env RACKZERO_CSIM_BRIDGE.
+    csim_lo: int = 0
+    csim_hi: int = 100
+    csim_iterations: int = 200
+    csim_candidates: int = 12
+    csim_plies: int = 2
+    csim_scale: float = 1.5
+    csim_leaves: str = "runs/leaves/CORVID50.csv"
 
     def __post_init__(self):
         if self.method not in METHODS:
@@ -171,7 +229,7 @@ class SearchConfig:
         if (isinstance(self.crn_plies, bool) or not isinstance(self.crn_plies, int)
                 or self.crn_plies < 1):
             raise ValueError("crn_plies must be an integer >= 1")
-        for name in ("q_prior_weight", "q_temperature", "q_leave_bonus"):
+        for name in ("q_prior_weight", "q_temperature", "q_leave_bonus", "q_future_scale"):
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, (int, float))
                     or not math.isfinite(value) or value < 0):
@@ -212,6 +270,40 @@ class SearchConfig:
                 raise ValueError(f"{name} must be an integer >= {low}")
         if not isinstance(self.crn_lockstep, bool):
             raise ValueError("crn_lockstep must be true or false")
+        for name, low in (("pegsim_bag", 0), ("pegsim_candidates", 2), ("pegsim_first", 1),
+                          ("pegsim_samples", 1)):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < low:
+                raise ValueError(f"{name} must be an integer >= {low}")
+        if self.pegsim_samples < self.pegsim_first:
+            raise ValueError("pegsim_samples must be >= pegsim_first")
+        for name in ("pegsim_prior", "pegsim_spread_weight"):
+            value = getattr(self, name)
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(value) or value < 0):
+                raise ValueError(f"{name} must be finite and nonnegative")
+        if not isinstance(self.pegsim_solver, bool):
+            raise ValueError("pegsim_solver must be true or false")
+        for name, low in (("msim_lo", 0), ("msim_hi", 0), ("msim_candidates", 2),
+                          ("msim_first", 1), ("msim_samples", 1), ("msim_plies", 0)):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < low:
+                raise ValueError(f"{name} must be an integer >= {low}")
+        for name, low in (("csim_lo", 0), ("csim_hi", 0), ("csim_iterations", 1),
+                          ("csim_candidates", 1), ("csim_plies", 0)):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < low:
+                raise ValueError(f"{name} must be an integer >= {low}")
+        if (isinstance(self.csim_scale, bool) or not isinstance(self.csim_scale, (int, float))
+                or not math.isfinite(self.csim_scale) or self.csim_scale <= 0):
+            raise ValueError("csim_scale must be finite and positive")
+        if self.msim_samples < self.msim_first:
+            raise ValueError("msim_samples must be >= msim_first")
+        if self.msim_leaf not in ("q", "margin", "equity", "spread"):
+            raise ValueError("msim_leaf must be q, margin, equity or spread")
+        if (isinstance(self.msim_prior, bool) or not isinstance(self.msim_prior, (int, float))
+                or not math.isfinite(self.msim_prior) or self.msim_prior < 0):
+            raise ValueError("msim_prior must be finite and nonnegative")
         if self.crn_shrink_tau > 0 and self.crn_leaf not in ("qraw", "marginraw"):
             raise ValueError("crn_shrink_tau needs crn_leaf qraw or marginraw (leaves in points)")
         if self.crn_reply not in ("prior", "q"):
@@ -344,6 +436,9 @@ def information_key(info: InformationState):
             obs["rack"].tobytes(), tuple(obs["scores"]), obs["player"],
             obs["bag_size"], obs["opponent_rack_size"], obs["scoreless_turns"],
             obs["turn"], info.history)
+
+
+_CSIM_ENGINES: dict = {}
 
 
 class Search:
@@ -715,6 +810,247 @@ class Search:
                             float(np.clip(q[selected], -1, 1)), 0, selected, q,
                             np.where(np.isnan(win_out), 0.0, win_out))
 
+    def _pegsim_rollouts(self, info, moves, root, jobs, worlds, cache) -> dict:
+        """Final spreads for ``root`` of the (world, candidate) ``jobs``: the candidate,
+        then the Q agent for whoever is to move (from that player's own information)
+        until the bag is empty, then the endgame solver (see SearchConfig.pegsim_bag).
+        All rollouts advance together with one batched network call per ply."""
+        c = self.config
+        state, rngs, out = {}, {}, {}
+        for w, i in jobs:
+            opp, seed = worlds[w]
+            if w not in cache:
+                cache[w] = self.simulator.determinize(info, opp)
+            rngs[(w, i)] = np.random.default_rng(seed)
+            state[(w, i)] = self.simulator.step(cache[w], moves[i].move, rngs[(w, i)])
+
+        def final(st):
+            sc = st.observation["scores"]
+            return float(sc[root] - sc[1 - root])
+
+        for _ in range(c.endgame_plies + 1):
+            pending = []
+            for key, st in state.items():
+                if key in out:
+                    continue
+                obs = st.observation
+                if st.terminal:
+                    out[key] = final(st)
+                elif c.pegsim_solver and int(obs["bag_size"]) == 0:
+                    value, _, _, _ = self.simulator.solve_endgame(
+                        st, c.peg_solver_width, c.peg_solver_depth, c.peg_solver_nodes)
+                    mover = int(obs["player"])
+                    end = float(obs["scores"][mover] - obs["scores"][1 - mover]) + float(value)
+                    out[key] = end if mover == root else -end
+                else:
+                    pending.append(key)
+            if not pending:
+                break
+            infos = [state[k].information() for k in pending]
+            lists = [self._legal_shortlist(state[k], rngs[k], inf) for k, inf in zip(pending, infos)]
+            for key, replies, (prior, q) in zip(
+                    pending, lists, self.model.predict_q_many(list(zip(infos, lists)))):
+                score = (c.q_prior_weight * np.log(np.maximum(np.asarray(prior, dtype=np.float64), 1e-12))
+                         + 100 * np.asarray(q, dtype=np.float64) / c.q_temperature)
+                state[key] = self.simulator.step(state[key], replies[int(np.argmax(score))].move,
+                                                 rngs[key])
+        for key, st in state.items():   # ply limit reached
+            out.setdefault(key, final(st))
+        return out
+
+    def _pegsim(self, info, moves, mean, root) -> SearchResult:
+        """Pre-endgame simulation to the end of the game (see SearchConfig.pegsim_bag)."""
+        from rackzero.game import DISTRIBUTION, board_counts
+        c = self.config
+        obs = info.observation
+        unseen = DISTRIBUTION - board_counts(obs) - np.asarray(obs["rack"], dtype=np.int64)
+        size = int(obs["bag_size"])
+        base = self._q_root(moves, info, mean)   # the Q agent's own ranking and estimates
+        spread = float(obs["scores"][root] - obs["scores"][1 - root])
+        f_net = spread + 100 * np.asarray(base.q, dtype=np.float64)
+        p_net = None if base.win is None else np.asarray(base.win, dtype=np.float64)
+        candidates = [int(i) for i in np.argsort(-base.policy, kind="stable")[
+            :min(c.pegsim_candidates, len(moves))]]
+        sampler = np.random.default_rng(int(self.rng.integers(0, 2**63 - 1)))
+        pool = np.repeat(np.arange(27), unseen)
+        worlds, cache = [], {}
+        finals = {i: [] for i in candidates}
+
+        def estimate(i):
+            fin = np.asarray(finals[i], dtype=np.float64)
+            n, n0 = len(fin), c.pegsim_prior
+            won = float(((fin > 0) + 0.5 * (fin == 0)).sum())
+            w_hat = won / n if p_net is None else (n0 * p_net[i] + won) / (n0 + n)
+            s_hat = (n0 * f_net[i] + float(fin.sum())) / (n0 + n)
+            return w_hat, s_hat
+
+        def rank(i):
+            w_hat, s_hat = estimate(i)
+            return w_hat + c.pegsim_spread_weight * s_hat
+
+        active, n = list(candidates), c.pegsim_first
+        while True:
+            while len(worlds) < n:
+                bag = np.bincount(sampler.permutation(pool)[:size], minlength=27)
+                worlds.append((unseen - bag, int(sampler.integers(0, 2**63 - 1))))
+            jobs = [(w, i) for i in active for w in range(len(finals[i]), n)]
+            result = self._pegsim_rollouts(info, moves, root, jobs, worlds, cache)
+            for w, i in jobs:
+                finals[i].append(result[(w, i)])
+            if n >= c.pegsim_samples:
+                break
+            active = sorted(active, key=rank, reverse=True)[:max(2, (len(active) + 1) // 2)]
+            n = min(2 * n, c.pegsim_samples)
+        selected = max(active, key=rank)
+        q = np.asarray(base.q, dtype=np.float64).copy()
+        win = (np.zeros(len(moves)) if p_net is None else p_net.copy())
+        visits = np.zeros(len(moves), dtype=np.int64)
+        for i in candidates:
+            w_hat, s_hat = estimate(i)
+            q[i], win[i], visits[i] = (s_hat - spread) / 100, w_hat, len(finals[i])
+        z = 100 * q / c.q_temperature
+        policy = np.exp(z - z.max())
+        return SearchResult(moves, policy / policy.sum(), visits,
+                            float(np.clip(q[selected], -1, 1)), 0, selected, q, win)
+
+    def _msim_rollouts(self, info, moves, root, jobs, worlds, cache) -> dict:
+        """Leaf values (points, root's view) of the (world, candidate) ``jobs``: the
+        candidate, msim_plies Q-agent replies, then the leaf (see SearchConfig.msim_lo).
+        All rollouts advance together with one batched network call per ply."""
+        c = self.config
+        state, rngs, out = {}, {}, {}
+        for w, i in jobs:
+            opp, seed = worlds[w]
+            if w not in cache:
+                cache[w] = self.simulator.determinize(info, opp)
+            rngs[(w, i)] = np.random.default_rng(seed)
+            state[(w, i)] = self.simulator.step(cache[w], moves[i].move, rngs[(w, i)])
+
+        def spread_of(st, player):
+            sc = st.observation["scores"]
+            return float(sc[player] - sc[1 - player])
+
+        def q_batch(keys):
+            infos = [state[k].information() for k in keys]
+            lists = [self._legal_shortlist(state[k], rngs[k], inf) for k, inf in zip(keys, infos)]
+            outs = self.model.predict_q_many(list(zip(infos, lists)))
+            picks = []
+            for (prior, q) in outs:
+                q = np.asarray(q, dtype=np.float64)
+                score = (c.q_prior_weight * np.log(np.maximum(np.asarray(prior, dtype=np.float64), 1e-12))
+                         + 100 * q / c.q_temperature)
+                best = int(np.argmax(score))
+                picks.append((best, float(q[best])))
+            return infos, lists, picks
+
+        for _ in range(c.msim_plies):
+            pending = [k for k, st in state.items() if not st.terminal]
+            if not pending:
+                break
+            _, lists, picks = q_batch(pending)
+            for key, replies, (best, _) in zip(pending, lists, picks):
+                state[key] = self.simulator.step(state[key], replies[best].move, rngs[key])
+        pending = []
+        for key, st in state.items():
+            if st.terminal:
+                out[key] = spread_of(st, root)
+            else:
+                pending.append(key)
+        if not pending:
+            return out
+        if c.msim_leaf == "q":
+            infos, _, picks = q_batch(pending)
+            for key, inf, (_, qbest) in zip(pending, infos, picks):
+                mover = int(inf.observation["player"])
+                value = spread_of(state[key], mover) + 100 * qbest
+                out[key] = value if mover == root else -value
+        elif c.msim_leaf == "margin":
+            infos = [state[k].information() for k in pending]
+            for key, inf, margin in zip(pending, infos, self.model.predict_margin_many(infos)):
+                mover = int(inf.observation["player"])
+                out[key] = float(margin) if mover == root else -float(margin)
+        else:
+            for key in pending:
+                value = spread_of(state[key], root)
+                if c.msim_leaf == "equity":
+                    racks = state[key].racks
+                    value += rack_value(racks[root]) - rack_value(racks[1 - root])
+                out[key] = value
+        return out
+
+    def _msim(self, info, moves, mean, belief, root) -> SearchResult:
+        """Mid-game simulation with network-scored leaves (see SearchConfig.msim_lo)."""
+        c = self.config
+        obs = info.observation
+        base = self._q_root(moves, info, mean)   # the Q agent's own ranking and estimates
+        spread = float(obs["scores"][root] - obs["scores"][1 - root])
+        f_net = spread + 100 * np.asarray(base.q, dtype=np.float64)
+        candidates = [int(i) for i in np.argsort(-base.policy, kind="stable")[
+            :min(c.msim_candidates, len(moves))]]
+        sampler = np.random.default_rng(int(self.rng.integers(0, 2**63 - 1)))
+        n0 = c.msim_prior if c.msim_leaf in ("q", "margin") else 0.0
+        worlds, cache = [], {}
+        values = {i: [] for i in candidates}
+
+        def estimate(i):
+            v = np.asarray(values[i], dtype=np.float64)
+            return (n0 * f_net[i] + float(v.sum())) / (n0 + len(v))
+
+        active, n = list(candidates), c.msim_first
+        while True:
+            while len(worlds) < n:
+                worlds.append((belief.sample(), int(sampler.integers(0, 2**63 - 1))))
+            jobs = [(w, i) for i in active for w in range(len(values[i]), n)]
+            result = self._msim_rollouts(info, moves, root, jobs, worlds, cache)
+            for w, i in jobs:
+                values[i].append(result[(w, i)])
+            if n >= c.msim_samples or len(active) <= 1:
+                break
+            active = sorted(active, key=estimate, reverse=True)[:max(2, (len(active) + 1) // 2)]
+            n = min(2 * n, c.msim_samples)
+        selected = max(active, key=estimate)
+        q = np.asarray(base.q, dtype=np.float64).copy()
+        visits = np.zeros(len(moves), dtype=np.int64)
+        if c.msim_leaf in ("q", "margin"):
+            for i in candidates:
+                q[i] = (estimate(i) - spread) / 100
+        for i in candidates:
+            visits[i] = len(values[i])
+        policy = np.zeros(len(moves))
+        policy[selected] = 1.0
+        return SearchResult(moves, policy, visits, float(np.clip(q[selected], -1, 1)), 0,
+                            selected, q, base.win)
+
+    def _csim(self, info, legal, moves, mean) -> SearchResult:
+        """Corvid's own simulation picks the move to play from the full legal list (see
+        SearchConfig.csim_lo). Training variant: the leave table is reloaded whenever its
+        file changes (refreshed from the current network between iterations); the pick
+        replaces the last shortlist entry if missing (records hold search.candidates
+        moves); the policy stays the Q softmax, so exploration and the policy target are
+        as without CSIM and only the played move changes."""
+        c = self.config
+        stamp = os.stat(c.csim_leaves).st_mtime_ns
+        key = (c.csim_leaves, stamp, c.csim_scale, c.csim_candidates, c.csim_plies, c.csim_iterations)
+        engine = _CSIM_ENGINES.get(key)
+        if engine is None:   # one bridge per worker process; restarted when the leaves change
+            for old in [k for k in _CSIM_ENGINES if k[0] == c.csim_leaves]:
+                _CSIM_ENGINES.pop(old).close()
+            from rackzero.csim import CorvidSim
+            engine = _CSIM_ENGINES[key] = CorvidSim(
+                self.simulator._template.words, c.csim_leaves, c.csim_scale,
+                candidates=c.csim_candidates, plies=c.csim_plies, iterations=c.csim_iterations)
+        engine.rng = np.random.default_rng(int(self.rng.integers(0, 2**62)))
+        pick = legal[engine.choose(info.observation, legal)]
+        moves = tuple(moves)
+        if pick not in moves:
+            moves = (moves[:-1] if len(moves) >= c.candidates else moves) + (pick,)
+        selected = moves.index(pick)
+        base = self._q_root(moves, info, mean)
+        q = None if base.q is None else np.asarray(base.q, dtype=np.float64)
+        value = float(np.clip(q[selected], -1, 1)) if q is not None else base.value
+        return SearchResult(moves, base.policy, np.zeros(len(moves), dtype=np.int64), value, 0,
+                            selected, base.q, base.win)
+
     def _endgame(self, info, moves, belief, root) -> SearchResult:
         """Bag empty: exact world; every candidate is played out (optionally after
         the opponent's worst-for-us reply among its endgame_replies best by Q)."""
@@ -916,6 +1252,9 @@ class Search:
             sigma = c.q_sigma_a + c.q_sigma_b * unseen
             points = sigma * math.sqrt(2 * math.pi) * (np.asarray(win, dtype=np.float64) - 0.5)
             score = log_prior + (points + c.q_win_tiebreak * 100 * q) / c.q_temperature
+        elif c.q_future_scale != 1.0:
+            now = np.array([m.score for m in moves], dtype=np.float64)
+            score = log_prior + (now + c.q_future_scale * (100 * q - now)) / c.q_temperature
         else:
             score = log_prior + 100 * q / c.q_temperature
         if c.q_leave_bonus > 0 and int(info.observation["bag_size"]) >= 7:
@@ -944,16 +1283,27 @@ class Search:
         first_world = self.simulator.determinize(info, belief.sample())
         if moves is None:
             moves = self.simulator.legal_moves(first_world, self.rng)
+        legal = tuple(moves)
         moves = shortlist(tuple(moves), config.candidates, info.observation, config.shortlist)
         if mean is None:
             mean = self._belief_input(info, belief)
         bag = int(info.observation["bag_size"])
         if config.endgame_playout and bag == 0 and len(moves) > 1 and self.model is not None:
             return self._endgame(info, moves, belief, root)
+        lo = max(1, config.peg_max_bag) + 1 if config.peg_one else 1
+        if (config.pegsim_bag and lo <= bag <= config.pegsim_bag and len(moves) > 1
+                and self.model is not None):
+            return self._pegsim(info, moves, mean, root)
         if (config.peg_one and 1 <= bag <= max(config.peg_max_bag, config.peg_sample_bag)
                 and len(moves) > 1
                 and self.model is not None):
             return self._peg_one(info, moves, mean, root)
+        if (config.csim_lo and config.csim_lo <= bag <= config.csim_hi and len(moves) > 1
+                and self.model is not None):
+            return self._csim(info, legal, moves, mean)
+        if (config.msim_lo and config.msim_lo <= bag <= config.msim_hi and len(moves) > 1
+                and self.model is not None):
+            return self._msim(info, moves, mean, belief, root)
         if config.root_selection == "q":
             if 0 < bag <= config.crn_bag and len(moves) > 1:
                 return self._crn(info, moves, mean, belief, root)

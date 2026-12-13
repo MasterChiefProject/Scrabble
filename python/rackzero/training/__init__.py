@@ -31,6 +31,7 @@ import json
 import math
 from pathlib import Path
 import random
+import os
 import sys
 import time
 import warnings
@@ -263,6 +264,30 @@ class Trainer:
     def _cpu_state(self, model=None) -> dict:
         model = model or self.model
         return {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+
+    def _maybe_snapshot(self, step_in_iteration: int) -> None:
+        """Opt-in weight snapshots inside early iterations, for studying how knowledge forms.
+
+        RACKZERO_SNAPSHOT_EVERY=N saves the current weights every N optimizer steps while
+        RACKZERO_SNAPSHOT_UNTIL (default 3) iterations or fewer have completed, to
+        <run>/snapshots/step_XXXXXX.pt (loadable like a light checkpoint). Unset: no effect.
+        """
+        every = int(os.environ.get("RACKZERO_SNAPSHOT_EVERY", "0") or 0)
+        if every <= 0 or self.iteration >= int(os.environ.get("RACKZERO_SNAPSHOT_UNTIL", "3")):
+            return
+        global_step = self.counters["optimizer_steps"] + step_in_iteration
+        if global_step % every:
+            return
+        state = self._cpu_state()
+        path = self.run_dir / "snapshots" / f"step_{global_step:06d}.pt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_checkpoint(path, {
+            "schema_version": SCHEMA_VERSION, "config": self.config.to_dict(),
+            "model_config": model_config_dict(self.model),
+            "dictionary_fingerprint": self.lexicon.fingerprint,
+            "iteration": self.iteration, "counters": dict(self.counters, optimizer_steps=global_step),
+            "model": state, "best_model": state, "replay": None,
+            "optimizer": None, "scheduler": None, "rng": None, "history": []})
 
     def checkpoint(self, include_replay: bool = True) -> dict:
         return {
@@ -512,7 +537,7 @@ class Trainer:
         finite = torch.ones((), dtype=torch.bool, device=self.device)
         data_seconds = 0.0
         started = time.perf_counter()
-        for _ in range(steps):
+        for step_index in range(steps):
             t0 = time.perf_counter()
             batch = to_tensors(self.replay.sample(self.rng, cfg.batch_size), self.device)
             data_seconds += time.perf_counter() - t0
@@ -530,6 +555,7 @@ class Trainer:
             self.scaler.step(self.optimizer)
             self.scaler.update()
             self.scheduler.step()
+            self._maybe_snapshot(step_index + 1)
             for name in names:
                 sums[name] += losses[name].detach().float()
         if not bool(finite):
