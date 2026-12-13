@@ -1,0 +1,341 @@
+<title>RackZero Self-Play Findings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with full-width tables; board-square colours as semantic accents. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #17202a;
+  --muted: #5a6876;
+  --line: #d9e0e7;
+  --accent: #1f63a8;      /* triple-letter blue */
+  --good: #1d7a53;
+  --bad: #b2364f;         /* triple-word red */
+  --chip: #e6eef7;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161c; --surface: #18202a; --fg: #e4eaf0; --muted: #9aa8b6; --line: #2b3643;
+    --accent: #6fa8e6; --good: #5cc497; --bad: #ec7f95; --chip: #1f2d3d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161c; --surface: #18202a; --fg: #e4eaf0; --muted: #9aa8b6; --line: #2b3643;
+  --accent: #6fa8e6; --good: #5cc497; --bad: #ec7f95; --chip: #1f2d3d; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font-body); }
+.page {
+  max-width: 880px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: flex; flex-direction: column; gap: 40px;
+}
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(28px, 5vw, 40px)/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+h2 { font: 600 22px/1.3 var(--font-display); margin: 0; text-wrap: balance; }
+h3 { font: 600 16px/1.4 var(--font-display); margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 18px; color: var(--muted); max-width: 64ch; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bottom {
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+}
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 12px/1.4 var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+.hi td { background: var(--chip); }
+.note { font-size: 13px; color: var(--muted); max-width: 72ch; }
+.chip { display: inline-block; font: 500 12px/1.6 var(--font-mono); padding: 0 8px; border-radius: 999px; background: var(--chip); color: var(--accent); white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.card p { font-size: 14px; }
+code { font-family: var(--font-mono); font-size: 13px; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">RackZero · status as of 29 Nov 2026, 07:00 UTC</div>
+    <h1>Can self-play push a Scrabble engine past Quackle?</h1>
+    <p class="lede">Everything we have tried, what the evidence shows, and what is running now. Win rates are from games against a fixed
+      opponent, with 95% confidence intervals; margins are points per game.</p>
+  </header>
+
+  <div class="bottom">
+    <h3>Bottom line</h3>
+    <ul>
+      <li><strong>Self-play improves the engine, reproducibly.</strong> Starting from a network that imitates Quackle's static player,
+        TD self-play added <strong>+6.2 to +6.6 points per game</strong> against that player, on two separate sets of 4,000 fresh deals.</li>
+      <li><strong>The gain stops after 20–30 training iterations</strong> in every variant tried. The long run's iteration 20 is no better than td4's
+        iteration 85 when both use the same search (54.7% vs 54.8%).</li>
+      <li><strong>Against Quackle's championship player we are close on points but behind on wins.</strong> Our full engine (network + exact
+        endgame + exact 1-tile pre-endgame) won <strong>46.1% [44.6, 47.7]</strong> of 4,000 fresh games, with a margin of
+        <strong>−0.6 [−3.7, +2.5]</strong> points: level on spread, not on wins. This is not yet championship level.</li>
+      <li><strong>What helps is exact calculation, not more simulation.</strong> Every search that plays out positions with our own network
+        (lookahead, shrinkage, sampled pre-endgame, more simulations) failed to beat the network against the championship player.
+        Exact endgame search and the exact 1-tile pre-endgame solver did help.</li>
+      <li><strong>New: level with Macondo's static player</strong> (50.5% [48.3, 52.7], −1.0 points, 2,000 games). Macondo is the engine behind
+        Woogles' BestBot. Matches against its simulating bot and against MAGPIE are running.</li>
+      <li><strong>New: longer training made it worse.</strong> The long run peaked around iterations 30–50 and declined by iteration 110; it was stopped.</li>
+      <li><strong>New: our mid-game moves are not where we lose.</strong> On 1,000 positions our picks differ from the championship player's half the time
+        and cost nothing measurable. Self-play made the network favour points over tiles kept more than imitation did; it did not create a new style.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2>The two opponents</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Quackle static player</h3>
+        <p>Scores every move once: points scored plus a tuned value for the tiles kept. No lookahead. Our warm start was trained to imitate it.</p>
+      </div>
+      <div class="card">
+        <h3>Quackle championship player</h3>
+        <p>Simulates the static player's best candidates two moves ahead over many sampled racks, choosing by
+          <em>win probability</em>, and solves endgames exactly. Run at its tournament setting (20 s per move, about 2 s in practice).</p>
+      </div>
+    </div>
+    <p class="note">Bridge check: the championship player beats the static player 57.6% of the time. It is not deterministic, so results
+      against it are judged by win rate over large samples.</p>
+  </section>
+
+  <section>
+    <h2>Evidence 1: the definitive test against the championship player</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Our engine</th><th>Games</th><th>Win rate</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td>td4 network only</td><td class="num">500</td><td class="num">45.5%</td><td class="num">—</td></tr>
+          <tr><td>+ exact endgame search</td><td class="num">1,000</td><td class="num">46.6% [43.5, 49.7]</td><td class="num">+0.4</td></tr>
+          <tr><td>+ exact endgame + exact 1-tile pre-endgame</td><td class="num">1,000</td><td class="num">48.7% [45.6, 51.8]</td><td class="num">+2.5</td></tr>
+          <tr class="hi"><td>Same engine, 4,000 fresh deals (seed 50000)</td><td class="num">4,000</td><td class="num">46.1% [44.6, 47.7]</td><td class="num">−0.6 [−3.7, +2.5]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The 1,000-game 48.7% was on the deals used to choose settings; the 4,000 fresh games are the figure to quote. Against a
+      deterministic opponent the 1-tile solver's gain is real but small (paired 2,000 deals vs static: 53.4% → 53.9%, +6.6 → +7.5 points).</p>
+  </section>
+
+  <section>
+    <h2>Evidence 2: what self-play bought us</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Agent</th><th>Opponent</th><th>Games</th><th>Win rate</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td>Warm start (imitation only), deals seed 20000</td><td>Quackle static</td><td class="num">4,000</td><td class="num">48.8% [47.2, 50.3]</td><td class="num neg">−3.4</td></tr>
+          <tr class="hi"><td>td4 iteration 85 (self-play), deals seed 20000</td><td>Quackle static</td><td class="num">4,000</td><td class="num">51.7% [50.1, 53.2]</td><td class="num pos">+3.2</td></tr>
+          <tr><td>Warm start, deals seed 60000</td><td>Quackle static</td><td class="num">4,000</td><td class="num">48.5% [46.9, 50.0]</td><td class="num neg">−4.0</td></tr>
+          <tr class="hi"><td>td4 iteration 85, deals seed 60000</td><td>Quackle static</td><td class="num">4,000</td><td class="num">50.3% [48.7, 51.8]</td><td class="num pos">+2.2</td></tr>
+          <tr><td>td4 iteration 85 + search (endgame, 2-move lookahead)</td><td>Quackle static</td><td class="num">4,000</td><td class="num">54.8% [53.3, 56.4]</td><td class="num pos">+10.3</td></tr>
+          <tr><td>Long run iteration 20 + the same search</td><td>Quackle static</td><td class="num">4,000</td><td class="num">54.7% [53.2, 56.2]</td><td class="num pos">+11.0</td></tr>
+          <tr><td>td4 iteration 85 vs warm start</td><td>head to head</td><td class="num">1,000</td><td class="num">54.8% [51.7, 57.9]</td><td class="num pos">+6.7</td></tr>
+          <tr><td>td4 iteration 85 vs td4 iteration 20</td><td>head to head</td><td class="num">1,000</td><td class="num">49.8% [46.7, 52.9]</td><td class="num">−0.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>The self-play gain over imitation is +6.6 and +6.2 points per game on two independent fresh deal sets.</li>
+      <li>The long run's apparent jump (54.7%) came from its search settings: td4 with the same search scores the same (54.8%).</li>
+      <li>Ground-truth check: on 2,502 positions, td4's moves were worth +0.26 ± 0.15 and +0.33 ± 0.13 points per move more than the
+        warm start's under two different rollout judges.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Evidence 3: other championship engines</h2>
+    <p>Quackle is one engine; to show the result is not specific to it we added the two strongest freely available engines, Macondo
+      (Go, the engine behind Woogles' BestBot) and MAGPIE (its C successor, by the same group). Both play the same lexicon as us: we built
+      the WOW24 word graph ourselves (Woogles does not publish it; verified entry-for-entry) and used their NWL23 leave values.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Opponent</th><th>How it plays</th><th>Games</th><th>Win rate</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td>Quackle static</td><td>Score + tiles kept, no lookahead</td><td class="num">4,000</td><td class="num">54.8% [53.3, 56.4]</td><td class="num pos">+10.3</td></tr>
+          <tr class="hi"><td>Macondo static</td><td>Score + its self-play-learned leave values</td><td class="num">2,000</td><td class="num">50.5% [48.3, 52.7]</td><td class="num">−1.0 [−5.3, +3.2]</td></tr>
+          <tr><td>Quackle championship</td><td>2-ply simulation by win probability, exact endgame</td><td class="num">4,000</td><td class="num">46.1% [44.6, 47.7]</td><td class="num">−0.6 [−3.7, +2.5]</td></tr>
+          <tr><td>Macondo simulating bot</td><td>Simulation (up to 1,000 iterations per candidate), exact endgame and pre-endgame solvers</td><td class="num">1,000</td><td class="num">Running</td><td class="num">—</td></tr>
+          <tr><td>MAGPIE</td><td>10 s simulation, pre-endgame solver at 1–4 tiles, endgame solver</td><td class="num">1,000</td><td class="num">Queued</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Macondo's static player is clearly stronger than Quackle's (we score 54.8% against one and 50.5% against the other), consistent with its leave
+        values being learned from self-play.</li>
+      <li>Neither engine is told the game history, so they cannot infer the opponent's rack: slightly below BestBot's full strength, the same
+        information we get.</li>
+      <li>Other engines considered: Maven (unreleased), Elise (closed Windows program), wolges (static strength only), Zyzzyva (study tool).
+        Quackle, Macondo and MAGPIE are the strong engines that can be run.</li>
+      <li>The first attempt at the simulation matches crashed: both engines reserve 12–25% of the machine's memory per process for endgame tables.
+        Capped at 0.5% (far more than one thread can fill), checked over full games, and rerun.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Does self-play give a different style?</h2>
+    <p>On 1,000 positions with 7 or more tiles in the bag, taken from our engine's games, we compared our pick with the championship player's and
+      played both out 32 times on the same draws (Quackle's static player on both sides as a neutral judge). We ran the same study on the warm start
+      (imitation only) to separate what self-play changed.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Measure (where picks differ)</th><th>Warm start</th><th>td4 (self-play)</th></tr></thead>
+        <tbody>
+          <tr><td>Picks differ from championship Quackle</td><td class="num">49%</td><td class="num">50%</td></tr>
+          <tr><td>Points scored now vs Quackle's pick</td><td class="num neg">−5.5</td><td class="num pos">+6.3</td></tr>
+          <tr><td>Value of tiles kept vs Quackle's pick</td><td class="num">+2.5</td><td class="num neg">−4.0</td></tr>
+          <tr><td>Exchanges (ours vs Quackle's, out of 1,000)</td><td class="num">11 vs 34</td><td class="num">15 vs 37</td></tr>
+          <tr class="hi"><td>Quackle's pick better by (win chance)</td><td class="num">+0.7 ± 0.5%</td><td class="num">−0.1 ± 0.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Self-play fixed the warm start's mid-game cost</strong> (from +0.7% to nothing) by scoring more now and keeping worse tiles. Board openness,
+        hooks and score situation showed no pattern.</li>
+      <li><strong>We exchange far less often</strong> than the championship player, in both networks, and spend the blank for points a little too readily
+        (13 positions, about 0.2 points per game).</li>
+      <li><strong>A "distinct self-play style" claim is not supported.</strong> The network starts from imitation; self-play strengthened a lean that was
+        already there but did not create a new way of playing. A claim about style would need the from-scratch run (tdx).</li>
+      <li>This larger study supersedes the earlier 600-position mid-game estimate below. The remaining gap is in the pre-endgame and in
+        win-probability decisions near the end.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where we lose to the championship player</h2>
+    <p>On 600 positions from our engine's own games, we asked both engines for a move. Where they differed, both moves were
+      played out 24 times on the same sampled draws, with Quackle's static player playing both sides as a neutral judge.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phase (tiles in bag)</th><th>Positions</th><th>Picks differ</th><th>Quackle's pick better by</th><th>Cost per position</th></tr></thead>
+        <tbody>
+          <tr><td>Opening (60+)</td><td class="num">176</td><td class="num">53%</td><td class="num">+2.4 pts, +0.6% wins</td><td class="num">+0.3% wins</td></tr>
+          <tr><td>Middle (20–59)</td><td class="num">223</td><td class="num">44%</td><td class="num">−0.6 pts, +2.3% wins</td><td class="num">+1.0% wins</td></tr>
+          <tr><td>Late (7–19)</td><td class="num">94</td><td class="num">64%</td><td class="num">−2.9 pts, +1.9% wins</td><td class="num">+1.2% wins</td></tr>
+          <tr class="hi"><td>Pre-endgame (1–6)</td><td class="num">33</td><td class="num">70%</td><td class="num">+10.3 pts, +7.1% wins</td><td class="num">+4.9% wins</td></tr>
+          <tr><td>Endgame (0)</td><td class="num">74</td><td class="num">45%</td><td class="num">+7.6 pts, 0% wins</td><td class="num">0% wins</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Pre-endgame is the weakest phase.</strong> This is where the exact 1-tile solver helped; extending it further did not (below).</li>
+      <li><strong>In the middle and late game our moves score as many points but win slightly less often.</strong> Our network maximises
+        expected spread; the championship player maximises win probability. The 4,000-game result shows the same pattern: level on points, behind on wins.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Everything tried</h2>
+    <h3>Training</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Run</th><th>Idea</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Warm start</td><td>Imitate Quackle's static player</td><td>48.5–48.8% vs static</td></tr>
+          <tr><td>AlphaZero (PUCT search)</td><td>Search-guided self-play from the warm start</td><td>Search barely beat the raw policy; distilling it made the policy worse</td></tr>
+          <tr><td>td-q</td><td>TD(λ) move values (TD-Gammon style), no search</td><td>+5.6 vs static on development deals; gain stops by iteration 30</td></tr>
+          <tr><td>td2</td><td>Lower λ, values only</td><td>No gain</td></tr>
+          <tr><td>td3</td><td>Value the board after each move</td><td>Worse</td></tr>
+          <tr><td>td4</td><td>Luck-adjusted targets (remove the effect of lucky draws)</td><td><span class="pos">Best network</span>: calibrated values, best move quality; same plateau</td></tr>
+          <tr><td>td5</td><td>td4 + 32 candidates + exact endgame + 2-move pre-endgame lookahead in self-play</td><td>Stalled: 51.8% vs td4 head to head; 45.5% vs championship</td></tr>
+          <tr><td>td6</td><td>Added a win-probability output; choose moves by win chance</td><td>Learned to predict results; 45.6% vs championship (no gain)</td></tr>
+          <tr><td>Long run</td><td>td6 trained for days with a slow learning-rate decay</td><td><span class="neg">Declined with more training</span>: progress check 54.9% at iterations 30–50, 49.4–52.3% by iteration 110; training loss rose 1.71 → 1.82. Stopped at iteration 115</td></tr>
+          <tr><td>tdx (on morphy)</td><td>From random weights: no imitation, smaller network, 300,000 games</td><td>Running</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Search and simulation (all vs the championship player unless noted)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>Idea</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>2-move lookahead, mid-game</td><td>Sampled lookahead scored by move values</td><td><span class="neg">−9 to −13 points</span> vs static: picks lucky-looking moves</td></tr>
+          <tr><td>2-move lookahead, pre-endgame</td><td>Same, only at 1–6 tiles in the bag</td><td>45.6% (no gain); +8 points vs static</td></tr>
+          <tr><td>Pre-endgame playout to the end</td><td>12 sampled draws per candidate, ranked by win rate</td><td>45.4% (no gain)</td></tr>
+          <tr><td>Shrinkage lookahead, 96 sims</td><td>Blend simulated values with the network's estimate by the strength of evidence</td><td>47.5% (not significant)</td></tr>
+          <tr><td>Shrinkage lookahead, 384 sims</td><td>4× more simulations, using the 11× faster search</td><td><span class="neg">43.6%</span>: more simulations did not help</td></tr>
+          <tr><td>Point-margin leaf</td><td>Score lookahead leaves by predicted final margin</td><td><span class="neg">35.6%</span></td></tr>
+          <tr><td>Exact endgame search</td><td>Play every candidate to the end when the bag is empty, opponent's worst reply</td><td>+4 to +5 points vs static; 46.6% vs championship</td></tr>
+          <tr class="hi"><td>Exact 1-tile pre-endgame</td><td>Every possible last tile, exact endgame for each</td><td><span class="pos">+2.1 wins</span> (48.7% vs 46.6%, same deals); small gain vs static</td></tr>
+          <tr><td>Exact 2-tile pre-endgame</td><td>Every possible pair of last tiles</td><td>47.2% (no gain over 1-tile); 54.2% vs 53.9% vs static; 6× slower</td></tr>
+          <tr><td>Sampled 2–6-tile pre-endgame</td><td>32 shared bag samples, opponent's worst of 4 replies, ranked by win rate</td><td>46.6% (no gain)</td></tr>
+          <tr><td>Alpha-beta endgame solver</td><td>C++ minimax with a position cache at bag 0 and inside the 1-tile pre-endgame (12 moves per turn, 6 moves deep; exact when searched to the end, checked against brute force)</td><td>46.9%, and 45.7% with the corrected build (no gain); 54.2% / +6.9 vs static (no change)</td></tr>
+          <tr><td>32 candidates instead of 16</td><td>Consider more moves</td><td>No measurable gain</td></tr>
+          <tr><td>Opponent-rack inference</td><td>Assume the opponent keeps good tiles</td><td>Predicted real racks slightly worse than random; left off</td></tr>
+          <tr><td>Leave bonus</td><td>Add λ × Quackle's value of the tiles kept to our move scores (7+ tiles in the bag)</td><td>vs static, same 2,000 deals: 53.9% / +7.5 → 55.1% / +10.4 (λ = 0.5), 54.4% / +9.9 (λ = 1). <span class="neg">vs championship: 45.8% / −0.5</span> (4,000 games), no gain</td></tr>
+          <tr><td>Fast search</td><td>C++ move generation (Quackle's), batched GPU rollouts</td><td>11× faster per move, 1.7× faster self-play; identical moves</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Pattern: searches that play positions out with our own network inherit its errors, so they do not beat it. Searches that
+      are exact (the bag is empty or has a single unknown tile) do help.</p>
+  </section>
+
+  <section>
+    <h2>What related work says</h2>
+    <ul>
+      <li><strong>No public self-play-trained engine has reached championship Scrabble.</strong> Top engines (Macondo/BestBot, TileFish) learn leave
+        tables and win-probability tables from hundreds of thousands to hundreds of millions of self-play games, then rely on Monte Carlo
+        simulation with a fast static player plus exact endgame solvers.</li>
+      <li><strong>A neural evaluator in Macondo</strong> (trained on 7.5M games): predicting spread failed, predicting wins worked, and the best
+        version beat Macondo's static player 51.7%, a gain similar in size to ours.</li>
+      <li><strong>TileFish</strong> (level with Macondo/BestBot) measured its largest gain from solving the pre-endgame from 7 tiles in the bag (+15.4
+        points per game), using a true minimax endgame solver. Our pre-endgame playouts use the network instead, which is the likely reason
+        extending past 1 tile did not help.</li>
+      <li><strong>Opponent-rack inference has a low ceiling</strong>: even knowing the opponent's exact leave every turn gave about 53% in Macondo.</li>
+      <li>Imperfect-information self-play methods (ReBeL, Student of Games) pair learning with sound search over beliefs; none has been applied to Scrabble.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Running now and next</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="chip">rcs-gpu2</span>
+        <h3>Macondo and MAGPIE matches</h3>
+        <p>1,000 games each against Macondo's simulating bot and MAGPIE, same deals (seed 50000). Results expected in about 2 and 5 hours.</p>
+      </div>
+      <div class="card">
+        <span class="chip">rcs-gpu2</span>
+        <h3>New warm-start run</h3>
+        <p>Self-play from the imitation network with the warm config, 90 iterations; at iteration 41.</p>
+      </div>
+      <div class="card">
+        <span class="chip">Stopped</span>
+        <h3>Long training run</h3>
+        <p>Declined after iterations 30–50; checkpoints to iteration 110 kept. Longer training does not lift the plateau.</p>
+      </div>
+      <div class="card">
+        <span class="chip">morphy</span>
+        <h3>tdx</h3>
+        <p>Self-play from random weights, no imitation. Tests whether the Quackle warm start is needed at all.</p>
+      </div>
+      <div class="card">
+        <span class="chip">Tested</span>
+        <h3>Endgame solver</h3>
+        <p>Built and verified; it did not change results. Endgames cost us points but almost no wins, so the remaining gap is in move choice before the endgame.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Methods: win rates are from paired games (each deal played from both seats); intervals are 95% Wilson intervals for win rate and normal
+    intervals for margin. Development deals: seeds 7000, 30000, 40000. Fresh confirmation deals: seeds 20000, 50000, 60000, each used once.
+    Sources: <a href="https://www.cesardelsolar.com/posts/2025-06-21-nn-scrabble/">CNN static evaluator</a>,
+    <a href="https://blog.woogles.io/posts/2025-05-04-the-mathematics-and-algorithms-behind-bestbot/">BestBot</a>,
+    <a href="https://github.com/Leo-Y-Zhang/TileFish">TileFish</a>,
+    <a href="https://cesardelsolar.com/posts/2026-04-26-bayesian-inference-scrabble/">Macondo rack inference</a>,
+    <a href="https://arxiv.org/abs/2007.13544">ReBeL</a>, <a href="https://arxiv.org/abs/2112.03178">Student of Games</a>.
+  </footer>
+</div>

@@ -1,0 +1,8 @@
+=== Evidence 2: fresh deals seed 60000, 4000 games each vs Quackle static, no search (2026-11-28)
+warm (imitation only)                        ismcts vs quackle   win 0.485 [0.469, 0.500]  margin -4.0 [-7.1, -0.9]  n=4000 len=24.5 (0.2s/game)
+td4 it85 (self-play)                         ismcts vs quackle   win 0.503 [0.487, 0.518]  margin +2.2 [-0.9, +5.2]  n=4000 len=23.7 (0.1s/game)
+long iteration_0020 (self-play)                  ismcts vs quackle   win 0.547 [0.532, 0.562]  margin +11.0 [+8.0, +14.1]  n=4000 len=23.7 (0.3s/game)
+=== Evidence 2b: same deals, all with the long run's search settings
+td4 it85 + long's search                     ismcts vs quackle   win 0.548 [0.533, 0.564]  margin +10.3 [+7.3, +13.3]  n=4000 len=23.7 (1.4s/game)
+=== Evidence 1: fresh deals seed 50000, 4000 games vs Quackle championship (20 s/turn); pre-endgame up to 1 tile(s) (2-tile 1000-game result: 0.472) (2026-11-28)
+td4 it85 + exact endgame + pre-endgame                  ismcts vs quackle-sim win 0.461 [0.446, 0.477]  margin -0.6 [-3.7, +2.5]  n=4000 len=23.5 (1.5s/game)

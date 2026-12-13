@@ -1,0 +1,5 @@
+td6-0005 win vs static seed7000                 ismcts vs quackle   win 0.543 [0.512, 0.574]  margin +10.4 [+4.3, +16.4]  n=1000 len=23.7 (0.4s/game)
+td6-0005 spread vs static seed7000                 ismcts vs quackle   win 0.551 [0.521, 0.582]  margin +9.6 [+3.4, +15.8]  n=1000 len=23.7 (0.4s/game)
+td6-0010 win vs static seed7000                 ismcts vs quackle   win 0.539 [0.508, 0.570]  margin +7.8 [+1.7, +13.9]  n=1000 len=23.7 (0.5s/game)
+td6-0010 spread vs static seed7000                 ismcts vs quackle   win 0.549 [0.518, 0.580]  margin +10.1 [+4.0, +16.3]  n=1000 len=23.7 (0.5s/game)
+td6-0010 win vs quackle-sim 20s                 ismcts vs quackle-sim win 0.456 [0.413, 0.500]  margin -7.4 [-16.3, +1.6]  n=500 len=23.7 (3.9s/game)

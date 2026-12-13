@@ -1,0 +1,39 @@
+=== A. td4 (stopped at it85) vs Quackle, 1000 games seed 7000 (td-q it100: 0.529/+5.6, pure Q 0.534/+4.9; warm raw 0.502/-0.6)
+td4-it0020 prior+Q                  ismcts vs quackle   win 0.510 [0.480, 0.541]  margin +4.5 [-1.7, +10.6]  n=1000 len=24.0 (0.0s/game)
+td4-it0020 pureQ                    ismcts vs quackle   win 0.497 [0.466, 0.528]  margin +1.3 [-4.7, +7.3]  n=1000 len=23.7 (0.0s/game)
+td4-it0085 prior+Q                  ismcts vs quackle   win 0.535 [0.504, 0.566]  margin +8.6 [+2.6, +14.7]  n=1000 len=23.6 (0.0s/game)
+td4-it0085 pureQ                    ismcts vs quackle   win 0.498 [0.468, 0.529]  margin +1.3 [-4.8, +7.4]  n=1000 len=23.6 (0.0s/game)
+=== B. head-to-head, 1000 games seed 9000 (first agent's win rate / margin)
+tdq100 vs warm-raw                     ismcts vs search    win 0.545 [0.515, 0.576]  margin +6.7 [+0.6, +12.7]  n=1000 len=23.4 (0.1s/game)
+tdq100-pureQ vs warm-raw                 ismcts vs search    win 0.551 [0.521, 0.582]  margin +7.5 [+1.5, +13.5]  n=1000 len=23.4 (0.1s/game)
+tdq100 vs tdq30                        ismcts vs search    win 0.493 [0.463, 0.524]  margin -3.6 [-9.6, +2.5]  n=1000 len=23.0 (0.1s/game)
+td4-85 vs warm-raw                    ismcts vs search    win 0.548 [0.517, 0.579]  margin +6.7 [+0.8, +12.6]  n=1000 len=23.4 (0.1s/game)
+td4-85 vs tdq100                      ismcts vs search    win 0.486 [0.455, 0.517]  margin -0.7 [-6.8, +5.4]  n=1000 len=22.9 (0.1s/game)
+td4-85 vs td4-20                      ismcts vs search    win 0.498 [0.467, 0.529]  margin -0.7 [-6.7, +5.4]  n=1000 len=23.0 (0.0s/game)
+=== C. move quality, rollouts by warm (3000 positions from tdq100 self-play, 32 samples)
+move quality over 2502 positions, 717 where agents disagree (points; gain vs warm per position; regret/best among the agents' picks on contested positions):
+          warm: gain +0.00 ± 0.00  regret 6.85 ± 0.37  best 0.47  differs 0.00
+         tdq30: gain +0.12 ± 0.14  regret 6.43 ± 0.36  best 0.50  differs 0.17  Q overestimates its edge by +0.5 ± 0.5
+        tdq100: gain +0.09 ± 0.15  regret 6.54 ± 0.38  best 0.51  differs 0.20  Q overestimates its edge by +1.0 ± 0.5
+       tdq100q: gain -0.12 ± 0.16  regret 7.26 ± 0.38  best 0.47  differs 0.22  Q overestimates its edge by +1.9 ± 0.5
+        td4_20: gain +0.13 ± 0.13  regret 6.41 ± 0.36  best 0.49  differs 0.16  Q overestimates its edge by +0.4 ± 0.5
+        td4_85: gain +0.26 ± 0.15  regret 5.95 ± 0.36  best 0.54  differs 0.19  Q overestimates its edge by -0.0 ± 0.5
+       td4_85q: gain +0.18 ± 0.14  regret 6.22 ± 0.37  best 0.52  differs 0.19  Q overestimates its edge by +0.3 ± 0.5
+=== C. move quality, rollouts by tdq100 (3000 positions from tdq100 self-play, 32 samples)
+move quality over 2502 positions, 717 where agents disagree (points; gain vs warm per position; regret/best among the agents' picks on contested positions):
+          warm: gain +0.00 ± 0.00  regret 6.38 ± 0.35  best 0.48  differs 0.00
+         tdq30: gain +0.10 ± 0.13  regret 6.02 ± 0.34  best 0.49  differs 0.17  Q overestimates its edge by +0.6 ± 0.4
+        tdq100: gain +0.06 ± 0.14  regret 6.17 ± 0.35  best 0.47  differs 0.20  Q overestimates its edge by +1.1 ± 0.5
+       tdq100q: gain +0.01 ± 0.15  regret 6.36 ± 0.35  best 0.47  differs 0.22  Q overestimates its edge by +1.4 ± 0.5
+        td4_20: gain +0.10 ± 0.12  regret 6.03 ± 0.33  best 0.49  differs 0.16  Q overestimates its edge by +0.4 ± 0.4
+        td4_85: gain +0.33 ± 0.13  regret 5.24 ± 0.32  best 0.53  differs 0.19  Q overestimates its edge by -0.3 ± 0.5
+       td4_85q: gain +0.21 ± 0.13  regret 5.66 ± 0.33  best 0.51  differs 0.19  Q overestimates its edge by +0.3 ± 0.4
+=== D. lookahead with Q: tdq100 CRN search, Q leaf, 2 plies, 6 candidates, vs Quackle seed 7000 (no search: 0.529/+5.6)
+crn-q 48 sims (600 games)                 ismcts vs quackle   win 0.500 [0.460, 0.540]  margin -12.9 [-20.7, -5.0]  n=600 len=24.1 (2.2s/game)
+crn-q 96 sims (600 games)                 ismcts vs quackle   win 0.478 [0.439, 0.518]  margin -9.3 [-17.0, -1.6]  n=600 len=24.1 (4.3s/game)
+=== E. td4-it85 with no extra training, vs Quackle 1000 games seed 7000 (16 candidates, no search: +8.6)
+32 candidates                               ismcts vs quackle   win 0.543 [0.512, 0.574]  margin +7.4 [+1.2, +13.5]  n=1000 len=23.6 (0.1s/game)
+32 candidates + late search                 ismcts vs quackle   win 0.571 [0.540, 0.601]  margin +12.8 [+6.8, +18.9]  n=1000 len=23.6 (0.2s/game)
+32 candidates + endgame only                 ismcts vs quackle   win 0.566 [0.535, 0.596]  margin +12.0 [+5.9, +18.1]  n=1000 len=23.5 (0.1s/game)
+16 candidates + late search                 ismcts vs quackle   win 0.561 [0.531, 0.592]  margin +14.0 [+8.2, +19.9]  n=1000 len=23.6 (0.1s/game)
+td5: pre-endgame lookahead crn_bag=6 (late search +12.8 vs endgame only +12.0)

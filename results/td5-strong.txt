@@ -1,0 +1,2 @@
+td5-0020 vs td4-85 (h2h)                     ismcts vs search    win 0.518 [0.488, 0.549]  margin +2.9 [-2.9, +8.8]  n=1000 len=23.3 (1.3s/game)
+td5-0020 vs quackle-sim 20s                  ismcts vs quackle-sim win 0.455 [0.412, 0.499]  margin -4.2 [-13.1, +4.8]  n=500 len=23.7 (4.1s/game)

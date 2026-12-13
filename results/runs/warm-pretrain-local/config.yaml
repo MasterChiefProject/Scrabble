@@ -1,0 +1,106 @@
+name: warm-pretrain
+seed: 42
+iterations: 40
+output_root: runs
+dictionary: WOW24v3.zip
+max_turns: 200
+init_from: null
+runtime:
+  device: cuda
+  threads: 4
+  precision: bf16
+  tf32: true
+  deterministic: false
+model:
+  arch: resnet
+  channels: 64
+  blocks: 6
+  latent: 256
+  rack_dim: 64
+  belief_dim: 64
+  global_dim: 32
+  move_dim: 128
+  policy_hidden: 256
+  value_hidden: 256
+  policy_attention_layers: 0
+  attention_heads: 4
+  dropout: 0.0
+  norm: batch
+  value_head: scalar
+  margin_head: true
+  legacy_hidden: 128
+search:
+  method: ismcts
+  simulations: 32
+  depth: 2
+  candidates: 16
+  exploration: 1.5
+  particles: 32
+  root_noise_alpha: 0.3
+  root_noise_fraction: 0.25
+  movegen: fast
+  shortlist: mixed
+  root_selection: puct
+  gumbel_actions: 16
+  gumbel_c_visit: 50.0
+  gumbel_c_scale: 1.0
+  gumbel_scale: 1.0
+selfplay:
+  games_per_iteration: 64
+  workers: 15
+  worker_threads: 1
+  inference: local
+  inference_batch_size: 32
+  inference_max_wait_ms: 2.0
+  inference_precision: fp32
+  temperature: 1.0
+  temperature_moves: 8
+  final_temperature: 0.0
+  full_search_probability: 0.25
+  fast_simulations: 16
+  full_simulations: 64
+replay:
+  capacity: 200000
+training:
+  steps_per_iteration: 60
+  samples_per_position: 8.0
+  batch_size: 256
+  min_replay: 256
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  momentum: 0.9
+  lr_schedule: constant
+  warmup_steps: 0
+  lr_min_factor: 0.1
+  lr_step_size: 1000
+  lr_gamma: 0.5
+  grad_clip: 5.0
+  policy_loss_weight: 1.0
+  value_loss_weight: 1.0
+  margin_loss_weight: 1.0
+  margin_scale: 100.0
+  value_target_q_weight: 0.5
+reanalyse:
+  fraction: 0.0
+  positions_per_task: 8
+arena:
+  mode: monitor
+  games: 40
+  threshold: 0.55
+  criterion: threshold
+  every: 2
+evaluation:
+  every: 2
+  games: 40
+  opponents:
+  - greedy
+  - heuristic
+  seed: 1000
+checkpoint:
+  every: 1
+  archive_replay: false
+logging:
+  tensorboard: false
+  hardware_interval: 2.0
+  progress: true

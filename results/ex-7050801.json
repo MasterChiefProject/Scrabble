@@ -1,0 +1,967 @@
+{
+ "seed": 7050801,
+ "pos_checkpoint": "runs/tdxwin-20261127-170251/checkpoints/iteration_0025.pt",
+ "play_checkpoint": "runs/tdxwin-20261127-170251/checkpoints/iteration_0050.pt",
+ "quackle_seconds": 20,
+ "ours": 1,
+ "start": {
+  "board": [
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "..............."
+  ],
+  "racks": [
+   "AAEGINX",
+   "ADITUUY"
+  ],
+  "scores": [
+   0,
+   0
+  ],
+  "bag": 86,
+  "to_move": 0
+ },
+ "plies": [
+  {
+   "player": 0,
+   "who": "setup (self-play)",
+   "move": "H4 XENIA 40",
+   "kind": "place",
+   "score": 40,
+   "rack": "AAEGINX",
+   "leave": "AG",
+   "after": {
+    "board": [
+     "...............",
+     "...............",
+     "...............",
+     ".......X.......",
+     ".......E.......",
+     ".......N.......",
+     ".......I.......",
+     ".......A.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "AGIIJY?",
+     "ADITUUY"
+    ],
+    "scores": [
+     40,
+     0
+    ],
+    "bag": 81,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "setup (self-play)",
+   "move": "I1 AUDIT 19",
+   "kind": "place",
+   "score": 19,
+   "rack": "ADITUUY",
+   "leave": "UY",
+   "after": {
+    "board": [
+     "........A......",
+     "........U......",
+     "........D......",
+     ".......XI......",
+     ".......ET......",
+     ".......N.......",
+     ".......I.......",
+     ".......A.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "AGIIJY?",
+     "IIKOUUY"
+    ],
+    "scores": [
+     40,
+     19
+    ],
+    "bag": 76,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "setup (self-play)",
+   "move": "6C GAIJI(N) 30",
+   "kind": "place",
+   "score": 30,
+   "rack": "AGIIJY?",
+   "leave": "Y?",
+   "after": {
+    "board": [
+     "........A......",
+     "........U......",
+     "........D......",
+     ".......XI......",
+     ".......ET......",
+     "..GAIJIN.......",
+     ".......I.......",
+     ".......A.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "ABNSUY?",
+     "IIKOUUY"
+    ],
+    "scores": [
+     70,
+     19
+    ],
+    "bag": 71,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "1H K(A)YO 33",
+   "kind": "place",
+   "score": 33,
+   "rack": "IIKOUUY",
+   "leave": "IIUU",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "........D......",
+     ".......XI......",
+     ".......ET......",
+     "..GAIJIN.......",
+     ".......I.......",
+     ".......A.......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "ABNSUY?",
+     "AIIRSUU"
+    ],
+    "scores": [
+     70,
+     52
+    ],
+    "bag": 68,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "9F BUSY 27",
+   "kind": "place",
+   "score": 27,
+   "rack": "ABNSUY?",
+   "leave": "AN?",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "........D......",
+     ".......XI......",
+     ".......ET......",
+     "..GAIJIN.......",
+     ".......I.......",
+     ".......A.......",
+     ".....BUSY......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "ACENT??",
+     "AIIRSUU"
+    ],
+    "scores": [
+     97,
+     52
+    ],
+    "bag": 64,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "exchange AIIRSUU",
+   "kind": "exchange",
+   "score": 0,
+   "rack": "AIIRSUU",
+   "leave": "",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "........D......",
+     ".......XI......",
+     ".......ET......",
+     "..GAIJIN.......",
+     ".......I.......",
+     ".......A.......",
+     ".....BUSY......",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "ACENT??",
+     "EOOOQRT"
+    ],
+    "scores": [
+     97,
+     52
+    ],
+    "bag": 64,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "C3 TAn(G)ENCy 76",
+   "kind": "place",
+   "score": 76,
+   "rack": "ACENT??",
+   "leave": "",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n....ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "..N....A.......",
+     "..C..BUSY......",
+     "..y............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "AEGNRRU",
+     "EOOOQRT"
+    ],
+    "scores": [
+     173,
+     52
+    ],
+    "bag": 57,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "E5 Q(I) 22",
+   "kind": "place",
+   "score": 22,
+   "rack": "EOOOQRT",
+   "leave": "EOOORT",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "..N....A.......",
+     "..C..BUSY......",
+     "..y............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "AEGNRRU",
+     "EMOOORT"
+    ],
+    "scores": [
+     173,
+     74
+    ],
+    "bag": 56,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "8A RU(N)G 21",
+   "kind": "place",
+   "score": 21,
+   "rack": "AEGNRRU",
+   "leave": "AENR",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     "..y............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    "racks": [
+     "ADEINRS",
+     "EMOOORT"
+    ],
+    "scores": [
+     194,
+     74
+    ],
+    "bag": 53,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "B10 MOOTER 37",
+   "kind": "place",
+   "score": 37,
+   "rack": "EMOOORT",
+   "leave": "O",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     ".O.............",
+     ".T.............",
+     ".E.............",
+     ".R............."
+    ],
+    "racks": [
+     "ADEINRS",
+     "ABEOORT"
+    ],
+    "scores": [
+     194,
+     111
+    ],
+    "bag": 47,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "15A D(R)AINERS 140",
+   "kind": "place",
+   "score": 140,
+   "rack": "ADEINRS",
+   "leave": "",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     ".O.............",
+     ".T.............",
+     ".E.............",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "EGILLPT",
+     "ABEOORT"
+    ],
+    "scores": [
+     334,
+     111
+    ],
+    "bag": 40,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "14D TABOO 31",
+   "kind": "place",
+   "score": 31,
+   "rack": "ABEOORT",
+   "leave": "ER",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     ".O.............",
+     ".T.............",
+     ".E.TABOO.......",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "EGILLPT",
+     "EEILORR"
+    ],
+    "scores": [
+     334,
+     142
+    ],
+    "bag": 35,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "13H PIGLET 25",
+   "kind": "place",
+   "score": 25,
+   "rack": "EGILLPT",
+   "leave": "L",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     ".O.............",
+     ".T.....PIGLET..",
+     ".E.TABOO.......",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "ADFLNUV",
+     "EEILORR"
+    ],
+    "scores": [
+     359,
+     142
+    ],
+    "bag": 29,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "14J OILER 25",
+   "kind": "place",
+   "score": 25,
+   "rack": "EEILORR",
+   "leave": "ER",
+   "after": {
+    "board": [
+     ".......KAYO....",
+     "........U......",
+     "..T.....D......",
+     "..A....XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     ".O.............",
+     ".T.....PIGLET..",
+     ".E.TABOO.OILER.",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "ADFLNUV",
+     "ACEFMRV"
+    ],
+    "scores": [
+     359,
+     167
+    ],
+    "bag": 24,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "D1 FLAN 28",
+   "kind": "place",
+   "score": 28,
+   "rack": "ADFLNUV",
+   "leave": "DUV",
+   "after": {
+    "board": [
+     "...F...KAYO....",
+     "...L....U......",
+     "..TA....D......",
+     "..AN...XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E....I.......",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     ".O.............",
+     ".T.....PIGLET..",
+     ".E.TABOO.OILER.",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "DHNRUVW",
+     "ACEFMRV"
+    ],
+    "scores": [
+     387,
+     167
+    ],
+    "bag": 20,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "7G F(I)VER 28",
+   "kind": "place",
+   "score": 28,
+   "rack": "ACEFMRV",
+   "leave": "ACM",
+   "after": {
+    "board": [
+     "...F...KAYO....",
+     "...L....U......",
+     "..TA....D......",
+     "..AN...XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E...FIVER....",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     ".O.............",
+     ".T.....PIGLET..",
+     ".E.TABOO.OILER.",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "DHNRUVW",
+     "AACEEMT"
+    ],
+    "scores": [
+     387,
+     195
+    ],
+    "bag": 16,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "12A W(O)UND 26",
+   "kind": "place",
+   "score": 26,
+   "rack": "DHNRUVW",
+   "leave": "HRV",
+   "after": {
+    "board": [
+     "...F...KAYO....",
+     "...L....U......",
+     "..TA....D......",
+     "..AN...XI......",
+     "..n.Q..ET......",
+     "..GAIJIN.......",
+     "..E...FIVER....",
+     "RUNG...A.......",
+     "..C..BUSY......",
+     ".My............",
+     ".O.............",
+     "WOUND..........",
+     ".T.....PIGLET..",
+     ".E.TABOO.OILER.",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "EEHPRSV",
+     "AACEEMT"
+    ],
+    "scores": [
+     413,
+     195
+    ],
+    "bag": 12,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "K3 MACE(R)ATE 74",
+   "kind": "place",
+   "score": 74,
+   "rack": "AACEEMT",
+   "leave": "",
+   "after": {
+    "board": [
+     "...F...KAYO....",
+     "...L....U......",
+     "..TA....D.M....",
+     "..AN...XI.A....",
+     "..n.Q..ET.C....",
+     "..GAIJIN..E....",
+     "..E...FIVER....",
+     "RUNG...A..A....",
+     "..C..BUSY.T....",
+     ".My.......E....",
+     ".O.............",
+     "WOUND..........",
+     ".T.....PIGLET..",
+     ".E.TABOO.OILER.",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "EEHPRSV",
+     "EINOOWZ"
+    ],
+    "scores": [
+     413,
+     269
+    ],
+    "bag": 5,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "11K REV 38",
+   "kind": "place",
+   "score": 38,
+   "rack": "EEHPRSV",
+   "leave": "EHPS",
+   "after": {
+    "board": [
+     "...F...KAYO....",
+     "...L....U......",
+     "..TA....D.M....",
+     "..AN...XI.A....",
+     "..n.Q..ET.C....",
+     "..GAIJIN..E....",
+     "..E...FIVER....",
+     "RUNG...A..A....",
+     "..C..BUSY.T....",
+     ".My.......E....",
+     ".O........REV..",
+     "WOUND..........",
+     ".T.....PIGLET..",
+     ".E.TABOO.OILER.",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "EHHILPS",
+     "EINOOWZ"
+    ],
+    "scores": [
+     451,
+     269
+    ],
+    "bag": 2,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "8K (A)ZINE 72",
+   "kind": "place",
+   "score": 72,
+   "rack": "EINOOWZ",
+   "leave": "OOW",
+   "after": {
+    "board": [
+     "...F...KAYO....",
+     "...L....U......",
+     "..TA....D.M....",
+     "..AN...XI.A....",
+     "..n.Q..ET.C....",
+     "..GAIJIN..E....",
+     "..E...FIVER....",
+     "RUNG...A..AZINE",
+     "..C..BUSY.T....",
+     ".My.......E....",
+     ".O........REV..",
+     "WOUND..........",
+     ".T.....PIGLET..",
+     ".E.TABOO.OILER.",
+     "DRAINERS......."
+    ],
+    "racks": [
+     "EHHILPS",
+     "DOOSW"
+    ],
+    "scores": [
+     451,
+     341
+    ],
+    "bag": 0,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "O11 PHISH 57",
+   "kind": "place",
+   "score": 57,
+   "rack": "EHHILPS",
+   "leave": "EL",
+   "after": {
+    "board": [
+     "...F...KAYO....",
+     "...L....U......",
+     "..TA....D.M....",
+     "..AN...XI.A....",
+     "..n.Q..ET.C....",
+     "..GAIJIN..E....",
+     "..E...FIVER....",
+     "RUNG...A..AZINE",
+     "..C..BUSY.T....",
+     ".My.......E....",
+     ".O........REV.P",
+     "WOUND.........H",
+     ".T.....PIGLET.I",
+     ".E.TABOO.OILERS",
+     "DRAINERS......H"
+    ],
+    "racks": [
+     "EL",
+     "DOOSW"
+    ],
+    "scores": [
+     508,
+     341
+    ],
+    "bag": 0,
+    "to_move": 1
+   }
+  },
+  {
+   "player": 1,
+   "who": "ours",
+   "move": "1A WOO(F)S 33",
+   "kind": "place",
+   "score": 33,
+   "rack": "DOOSW",
+   "leave": "D",
+   "after": {
+    "board": [
+     "WOOFS..KAYO....",
+     "...L....U......",
+     "..TA....D.M....",
+     "..AN...XI.A....",
+     "..n.Q..ET.C....",
+     "..GAIJIN..E....",
+     "..E...FIVER....",
+     "RUNG...A..AZINE",
+     "..C..BUSY.T....",
+     ".My.......E....",
+     ".O........REV.P",
+     "WOUND.........H",
+     ".T.....PIGLET.I",
+     ".E.TABOO.OILERS",
+     "DRAINERS......H"
+    ],
+    "racks": [
+     "EL",
+     "D"
+    ],
+    "scores": [
+     508,
+     374
+    ],
+    "bag": 0,
+    "to_move": 0
+   }
+  },
+  {
+   "player": 0,
+   "who": "quackle",
+   "move": "L3 EL 12",
+   "kind": "place",
+   "score": 12,
+   "rack": "EL",
+   "leave": "",
+   "after": {
+    "board": [
+     "WOOFS..KAYO....",
+     "...L....U......",
+     "..TA....D.ME...",
+     "..AN...XI.AL...",
+     "..n.Q..ET.C....",
+     "..GAIJIN..E....",
+     "..E...FIVER....",
+     "RUNG...A..AZINE",
+     "..C..BUSY.T....",
+     ".My.......E....",
+     ".O........REV.P",
+     "WOUND.........H",
+     ".T.....PIGLET.I",
+     ".E.TABOO.OILERS",
+     "DRAINERS......H"
+    ],
+    "racks": [
+     "",
+     "D"
+    ],
+    "scores": [
+     522,
+     372
+    ],
+    "bag": 0,
+    "to_move": 1
+   }
+  }
+ ],
+ "key": {
+  "ply": 3,
+  "rack": "IIKOUUY",
+  "bag": 71,
+  "scores": [
+   70,
+   19
+  ],
+  "player": 1,
+  "pos_checkpoint_move": "1G OK(A)Y 33",
+  "ours": [
+   {
+    "move": "1G OK(A)Y 33",
+    "q": -18.2,
+    "win": 0.197
+   },
+   {
+    "move": "1H K(A)YO 33",
+    "q": -18.3,
+    "win": 0.198
+   },
+   {
+    "move": "1H O(A)KY 33",
+    "q": -18.3,
+    "win": 0.198
+   },
+   {
+    "move": "exchange IIKOUUY",
+    "q": -21.8,
+    "win": 0.197
+   },
+   {
+    "move": "F6 (J)UKU 15",
+    "q": -24.8,
+    "win": 0.18
+   },
+   {
+    "move": "D4 OK(A)Y 22",
+    "q": -25.9,
+    "win": 0.172
+   }
+  ],
+  "quackle": [
+   {
+    "move": "exchange IKOUUY",
+    "equity": -2.8
+   }
+  ]
+ },
+ "final": [
+  522,
+  372
+ ],
+ "ours_won": false,
+ "truncated": false
+}

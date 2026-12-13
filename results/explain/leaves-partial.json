@@ -1,0 +1,32 @@
+{
+ "hand formula": {
+  "none": 0.6,
+  "size": 0.751,
+  "size+formula": 0.751
+ },
+ "random init": {
+  "none": -0.503,
+  "size": -0.549,
+  "size+formula": -0.083
+ },
+ "iteration 5": {
+  "none": 0.264,
+  "size": 0.634,
+  "size+formula": 0.468
+ },
+ "iteration 25": {
+  "none": 0.582,
+  "size": 0.678,
+  "size+formula": 0.092
+ },
+ "iteration 50": {
+  "none": 0.656,
+  "size": 0.758,
+  "size+formula": 0.22
+ },
+ "iteration 100": {
+  "none": 0.691,
+  "size": 0.793,
+  "size+formula": 0.356
+ }
+}

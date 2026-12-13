@@ -1,0 +1,6 @@
+warm-raw                 ismcts vs quackle   win 0.502 [0.471, 0.533]  margin -0.6 [-6.8, +5.7]  n=1000 len=24.4 (0.1s/game)
+it100-prior1                 ismcts vs quackle   win 0.529 [0.499, 0.560]  margin +5.6 [-0.6, +11.8]  n=1000 len=23.6 (0.1s/game)
+it100-pureQ                 ismcts vs quackle   win 0.534 [0.504, 0.565]  margin +4.9 [-1.3, +11.1]  n=1000 len=23.7 (0.1s/game)
+it50-prior1                 ismcts vs quackle   win 0.514 [0.484, 0.545]  margin +4.0 [-2.2, +10.1]  n=1000 len=23.8 (0.0s/game)
+warm-puct32                 ismcts vs quackle   win 0.526 [0.496, 0.557]  margin -1.0 [-7.4, +5.3]  n=1000 len=24.3 (0.7s/game)
+done

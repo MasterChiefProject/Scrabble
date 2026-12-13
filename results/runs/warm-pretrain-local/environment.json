@@ -1,0 +1,22 @@
+{
+  "python": "3.13.4",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.5",
+  "cuda_available": true,
+  "cpu_count": 32,
+  "slurm_job_id": null,
+  "slurm_cpus_per_task": null,
+  "hostname": "WillGamePC",
+  "cuda_version": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "gpu_memory_gb": 8.0,
+  "cudnn": 91900,
+  "bf16_supported": true,
+  "git_commit": "187daad8e40baeadc245dbb74af5c211ec93deb1",
+  "git_dirty": true,
+  "device": "cuda",
+  "time": "2026-11-25T05:54:15-0500",
+  "parameters": 803651,
+  "replay_bytes": 282400000
+}

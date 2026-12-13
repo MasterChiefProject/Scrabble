@@ -1,0 +1,138 @@
+name: long
+seed: 42
+iterations: 150
+output_root: runs
+dictionary: WOW24v3.zip
+max_turns: 200
+init_from: runs/td6-20261127-182535/checkpoints/iteration_0010.pt
+runtime:
+  device: cuda
+  threads: 4
+  precision: bf16
+  tf32: true
+  deterministic: false
+model:
+  arch: resnet
+  channels: 64
+  blocks: 6
+  latent: 256
+  rack_dim: 64
+  belief_dim: 64
+  global_dim: 32
+  move_dim: 128
+  policy_hidden: 256
+  value_hidden: 256
+  policy_attention_layers: 0
+  attention_heads: 4
+  dropout: 0.0
+  norm: batch
+  value_head: scalar
+  margin_head: true
+  q_head: true
+  after_head: false
+  after_top: 12
+  win_head: true
+  legacy_hidden: 128
+search:
+  method: ismcts
+  simulations: 24
+  depth: 2
+  candidates: 32
+  exploration: 1.5
+  particles: 32
+  root_noise_alpha: 0.3
+  root_noise_fraction: 0
+  movegen: quackle
+  shortlist: mixed
+  root_selection: q
+  gumbel_actions: 16
+  gumbel_c_visit: 50.0
+  gumbel_c_scale: 1.0
+  gumbel_scale: 1.0
+  crn_candidates: 6
+  crn_leaf: q
+  crn_plies: 2
+  q_prior_weight: 1.0
+  q_temperature: 2.0
+  q_objective: spread
+  q_sigma_a: 19.1
+  q_sigma_b: 0.876
+  q_win_tiebreak: 0.1
+  endgame_playout: true
+  endgame_replies: 2
+  endgame_plies: 40
+  crn_bag: 6
+  crn_reply: q
+  crn_shrink_tau: 0.0
+  crn_lockstep: true
+  peg_one: false
+  peg_candidates: 10
+  peg_replies: 4
+  peg_max_bag: 1
+  peg_sample_bag: 0
+  peg_samples: 32
+  belief_beta: 0.0
+selfplay:
+  games_per_iteration: 2000
+  workers: 31
+  worker_threads: 1
+  inference: server
+  inference_batch_size: 64
+  inference_max_wait_ms: 2.0
+  inference_precision: fp32
+  temperature: 1.0
+  temperature_moves: 8
+  final_temperature: 0.0
+  full_search_probability: 1.0
+  fast_simulations: 16
+  full_simulations: 24
+  td_lambda: 0.7
+  explore_epsilon: 0.1
+  luck_samples: 8
+replay:
+  capacity: 500000
+training:
+  steps_per_iteration: 180
+  samples_per_position: 2
+  batch_size: 512
+  min_replay: 256
+  optimizer: adam
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  momentum: 0.9
+  lr_schedule: cosine
+  warmup_steps: 0
+  lr_min_factor: 0.05
+  lr_step_size: 1000
+  lr_gamma: 0.5
+  grad_clip: 5.0
+  policy_loss_weight: 1.0
+  value_loss_weight: 1.0
+  margin_loss_weight: 1.0
+  margin_scale: 100.0
+  value_target_q_weight: 0
+  q_loss_weight: 1.0
+  win_loss_weight: 1.0
+reanalyse:
+  fraction: 0.0
+  positions_per_task: 8
+arena:
+  mode: 'off'
+  games: 40
+  threshold: 0.55
+  criterion: threshold
+  every: 2
+evaluation:
+  every: 0
+  games: 40
+  opponents:
+  - greedy
+  - heuristic
+  seed: 1000
+checkpoint:
+  every: 10
+  archive_replay: false
+logging:
+  tensorboard: false
+  hardware_interval: 2.0
+  progress: true

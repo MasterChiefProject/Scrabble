@@ -1,0 +1,4 @@
+expB-lr1e4-gate-20261126-041649 final sims32                 ismcts vs quackle   win 0.520 [0.451, 0.588]  margin -4.9 [-19.1, +9.3]  n=200 len=24.8 (1.4s/game)
+expB-lr1e4-gate-20261126-041649 final sims1                 ismcts vs quackle   win 0.515 [0.446, 0.583]  margin +3.6 [-10.2, +17.5]  n=200 len=24.4 (0.2s/game)
+expB-lr1e4-gate-20261126-041649 best sims32                 ismcts vs quackle   win 0.520 [0.451, 0.588]  margin -4.9 [-19.1, +9.3]  n=200 len=24.8 (1.4s/game)
+expB-lr1e4-gate-20261126-041649 best sims1                 ismcts vs quackle   win 0.515 [0.446, 0.583]  margin +3.6 [-10.2, +17.5]  n=200 len=24.4 (0.2s/game)

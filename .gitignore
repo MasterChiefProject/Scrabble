@@ -24,3 +24,27 @@ Thumbs.db
 *.log
 *.tmp
 *.swp
+
+# Python / Gymnasium
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+
+# User-supplied local training lexicon
+/WOW24v3.zip
+/checkpoints/
+/runs/
+# Generated warm-start datasets (python -m rackzero.warmstart generate)
+/data/
+
+# Independently licensed upstream source checkouts
+/third_party/quackle/
+
+# Local copies too large or not ours to publish
+/dqn/*.pt
+/results/explain/*magpie_leaves.csv
+/results/signal/*.model.pt
+/paper/

@@ -1,0 +1,2 @@
+expA-gumbel-20261126-041649 final sims32                 ismcts vs quackle   win 0.545 [0.476, 0.613]  margin -4.8 [-18.8, +9.1]  n=200 len=24.7 (1.6s/game)
+expA-gumbel-20261126-041649 final sims1                 ismcts vs quackle   win 0.427 [0.361, 0.497]  margin -12.9 [-26.3, +0.4]  n=200 len=24.6 (0.2s/game)

@@ -1,0 +1,12 @@
+{"agent": "dqn", "seed": 70019, "seat": 0, "score": 294.0, "opp": 480.0, "margin": -186.0}
+{"agent": "dqn", "seed": 70019, "seat": 1, "score": 218.0, "opp": 600.0, "margin": -382.0}
+{"agent": "dqn", "seed": 70020, "seat": 0, "score": 416.0, "opp": 419.0, "margin": -3.0}
+{"agent": "dqn", "seed": 70020, "seat": 1, "score": 288.0, "opp": 362.0, "margin": -74.0}
+{"agent": "dqn", "seed": 70021, "seat": 0, "score": 267.0, "opp": 477.0, "margin": -210.0}
+{"agent": "dqn", "seed": 70021, "seat": 1, "score": 487.0, "opp": 387.0, "margin": 100.0}
+{"agent": "dqn", "seed": 70022, "seat": 0, "score": 328.0, "opp": 473.0, "margin": -145.0}
+{"agent": "dqn", "seed": 70022, "seat": 1, "score": 285.0, "opp": 441.0, "margin": -156.0}
+{"agent": "dqn", "seed": 70023, "seat": 0, "score": 322.0, "opp": 463.0, "margin": -141.0}
+{"agent": "dqn", "seed": 70023, "seat": 1, "score": 248.0, "opp": 446.0, "margin": -198.0}
+{"agent": "dqn", "seed": 70024, "seat": 0, "score": 351.0, "opp": 535.0, "margin": -184.0}
+{"agent": "dqn", "seed": 70024, "seat": 1, "score": 281.0, "opp": 473.0, "margin": -192.0}

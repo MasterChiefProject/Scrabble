@@ -1,0 +1,59 @@
+100 positions (215s)
+200 positions (478s)
+300 positions (699s)
+400 positions (882s)
+500 positions (1127s)
+600 positions (1370s)
+700 positions (1586s)
+800 positions (1780s)
+900 positions (2010s)
+1000 positions (2272s)
+
+FINAL (2272s)
+1000 positions (bag >= 7), picks differ on 494 (49%)
+Quackle pick better by +0.15 ± 0.87 pts, +0.7 ± 0.5% wins (on differing positions)
+
+Average of each feature on differing positions (theirs - ours, ± s.e.):
+  score                ours   32.12   theirs - ours   -5.54 ± 0.41
+  leave_value          ours    2.79   theirs - ours   +2.48 ± 0.41
+  tiles                ours    4.13   theirs - ours   -0.23 ± 0.07
+  leave_vowels         ours    1.04   theirs - ours   +0.09 ± 0.04
+  leave_dups           ours    0.19   theirs - ours   -0.05 ± 0.02
+  open_triples_after   ours    4.54   theirs - ours   -0.02 ± 0.02
+  reply                ours   37.19   theirs - ours   -1.19 ± 0.25
+  next                 ours   37.54   theirs - ours   +4.00 ± 0.45
+  next_bingo           ours    0.18   theirs - ours   +0.05 ± 0.01
+  keeps_blank          ours   8.5%   theirs   9.5%
+  keeps_s              ours  19.0%   theirs  24.5%
+  plays_blank          ours   7.3%   theirs   6.3%
+  plays_s              ours  15.4%   theirs   9.7%
+  exchanges            ours 11   theirs 34  (of 1000 positions)
+
+Disagreement type (positive = Quackle's pick better):
+  we exchange, they play                         n=   1    +nan ±  nan pts   +nan ±  nan% wins
+  they exchange, we play                         n=  24   +0.01 ± 5.28 pts   +3.6 ±  1.7% wins
+  both place: we score more, keep worse leave    n= 211   -0.16 ± 1.34 pts   +0.2 ±  0.7% wins
+  both place: we score less, keep better leave   n=  70   +3.83 ± 2.21 pts   +1.9 ±  1.1% wins
+  both place: we score less AND worse leave      n=  40   +5.76 ± 2.96 pts   +4.1 ±  2.0% wins
+  both place: we score more AND better leave     n= 176   -0.81 ± 1.41 pts   +0.4 ±  0.8% wins
+
+Board openness (triple-word squares left open):
+  we leave more triples open                     n=  56   -0.06 ± 2.76 pts   +0.8 ±  1.4% wins
+  same                                           n= 384   +1.05 ± 0.95 pts   +0.9 ±  0.5% wins
+  we leave fewer open                            n=  54   -6.03 ± 2.99 pts   -1.0 ±  1.4% wins
+
+By score situation:
+  we lead by > 30                                n=  83   -0.58 ± 1.94 pts   +0.6 ±  0.9% wins
+  within 30                                      n= 226   +1.13 ± 1.37 pts   +1.1 ±  0.8% wins
+  we trail by > 30                               n= 185   -0.71 ± 1.35 pts   +0.2 ±  0.7% wins
+
+Power tiles:
+  we play the blank, they keep it                n=   9   +5.68 ± 8.90 pts   +4.3 ±  4.8% wins
+  we keep the blank, they play it                n=   4   -5.47 ± 7.01 pts   -8.6 ±  6.4% wins
+  we play an S, they keep it                     n=  39   +5.01 ± 3.05 pts   +1.9 ±  1.4% wins
+  we keep an S, they play it                     n=  11   +1.43 ± 5.66 pts   -2.0 ±  2.8% wins
+
+By bag:
+  opening (bag >= 60)                            n= 165   +0.66 ± 1.76 pts   +0.6 ±  0.9% wins
+  middle (bag 20-59)                             n= 226   +0.86 ± 1.20 pts   +0.9 ±  0.7% wins
+  late (bag 7-19)                                n= 103   -2.21 ± 1.56 pts   +0.5 ±  0.8% wins

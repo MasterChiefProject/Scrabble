@@ -1,0 +1,6 @@
+raw-sims1                 ismcts vs quackle   win 0.485 [0.417, 0.554]  margin -4.7 [-19.2, +9.9]  n=200 len=24.5 (0.1s/game)
+crn48-margin                 ismcts vs quackle   win 0.417 [0.351, 0.487]  margin -34.6 [-48.8, -20.5]  n=200 len=25.1 (0.9s/game)
+crn48-value                 ismcts vs quackle   win 0.383 [0.318, 0.451]  margin -39.0 [-53.3, -24.8]  n=200 len=25.8 (1.0s/game)
+puct32                 ismcts vs quackle   win 0.485 [0.417, 0.554]  margin -5.7 [-19.4, +8.0]  n=200 len=24.5 (0.6s/game)
+crn192-margin                 ismcts vs quackle   win 0.425 [0.359, 0.494]  margin -21.5 [-35.0, -8.1]  n=200 len=25.4 (3.5s/game)
+DONE

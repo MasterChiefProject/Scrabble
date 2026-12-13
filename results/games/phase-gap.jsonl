@@ -1,0 +1,600 @@
+{"seed": 79595, "bag": 43, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 63757, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 15.0, "wins": 0.0}
+{"seed": 40000, "bag": 60, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 87514, "bag": 45, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 47919, "bag": 51, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 55838, "bag": 15, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 119190, "bag": 81, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 95433, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 71676, "bag": 81, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 103352, "bag": 74, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 150866, "bag": 1, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 0.041666666666666664, "wins": 0.0}
+{"seed": 174623, "bag": 67, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 135028, "bag": 9, "phase": "late (bag 7-19)", "differ": true, "points": -27.0, "wins": -0.08333333333333333}
+{"seed": 142947, "bag": 38, "phase": "middle (bag 20-59)", "differ": true, "points": -12.875, "wins": 0.0}
+{"seed": 182542, "bag": 65, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 206299, "bag": 24, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 111271, "bag": 29, "phase": "middle (bag 20-59)", "differ": true, "points": 36.125, "wins": 0.25}
+{"seed": 245894, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 190461, "bag": 13, "phase": "late (bag 7-19)", "differ": true, "points": -4.333333333333333, "wins": 0.041666666666666664}
+{"seed": 261732, "bag": 24, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 269651, "bag": 38, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 277570, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 15.0, "wins": 0.0}
+{"seed": 285489, "bag": 12, "phase": "late (bag 7-19)", "differ": true, "points": -18.416666666666668, "wins": -0.041666666666666664}
+{"seed": 293408, "bag": 35, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 222137, "bag": 76, "phase": "opening (bag >= 60)", "differ": true, "points": -12.041666666666666, "wins": -0.16666666666666666}
+{"seed": 309246, "bag": 17, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 127109, "bag": 65, "phase": "opening (bag >= 60)", "differ": true, "points": -30.541666666666668, "wins": 0.08333333333333333}
+{"seed": 317165, "bag": 64, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 237975, "bag": 60, "phase": "opening (bag >= 60)", "differ": true, "points": 24.625, "wins": 0.20833333333333334}
+{"seed": 166704, "bag": 69, "phase": "opening (bag >= 60)", "differ": true, "points": 22.291666666666668, "wins": 0.1875}
+{"seed": 348841, "bag": 65, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 253813, "bag": 55, "phase": "middle (bag 20-59)", "differ": true, "points": -8.75, "wins": 0.16666666666666666}
+{"seed": 340922, "bag": 65, "phase": "opening (bag >= 60)", "differ": true, "points": 33.875, "wins": 0.08333333333333333}
+{"seed": 325084, "bag": 60, "phase": "opening (bag >= 60)", "differ": true, "points": 4.833333333333333, "wins": 0.14583333333333334}
+{"seed": 364679, "bag": 51, "phase": "middle (bag 20-59)", "differ": true, "points": -27.583333333333332, "wins": -0.14583333333333334}
+{"seed": 333003, "bag": 39, "phase": "middle (bag 20-59)", "differ": true, "points": 1.5833333333333333, "wins": 0.041666666666666664}
+{"seed": 412193, "bag": 47, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 372598, "bag": 42, "phase": "middle (bag 20-59)", "differ": true, "points": -3.5, "wins": -0.041666666666666664}
+{"seed": 356760, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 21.875, "wins": 0.16666666666666666}
+{"seed": 443869, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": -11.0, "wins": 0.0}
+{"seed": 420112, "bag": 24, "phase": "middle (bag 20-59)", "differ": true, "points": -12.041666666666666, "wins": 0.0}
+{"seed": 459707, "bag": 1, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 404274, "bag": 63, "phase": "opening (bag >= 60)", "differ": true, "points": 19.25, "wins": 0.08333333333333333}
+{"seed": 467626, "bag": 5, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 39.791666666666664, "wins": 0.08333333333333333}
+{"seed": 491383, "bag": 24, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 499302, "bag": 51, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 380517, "bag": 59, "phase": "middle (bag 20-59)", "differ": true, "points": -22.0, "wins": -0.041666666666666664}
+{"seed": 388436, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 3.2083333333333335, "wins": 0.041666666666666664}
+{"seed": 451788, "bag": 58, "phase": "middle (bag 20-59)", "differ": true, "points": 41.625, "wins": 0.041666666666666664}
+{"seed": 483464, "bag": 62, "phase": "opening (bag >= 60)", "differ": true, "points": 19.25, "wins": 0.041666666666666664}
+{"seed": 538897, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 6.0, "wins": 0.0}
+{"seed": 523059, "bag": 10, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 475545, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 9.541666666666666, "wins": 0.0}
+{"seed": 562654, "bag": 54, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 570573, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 586411, "bag": 29, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 578492, "bag": 17, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 515140, "bag": 9, "phase": "late (bag 7-19)", "differ": true, "points": 21.416666666666668, "wins": 0.3125}
+{"seed": 594330, "bag": 39, "phase": "middle (bag 20-59)", "differ": true, "points": 14.541666666666666, "wins": 0.08333333333333333}
+{"seed": 633925, "bag": 86, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 507221, "bag": 38, "phase": "middle (bag 20-59)", "differ": true, "points": 4.666666666666667, "wins": 0.020833333333333332}
+{"seed": 641844, "bag": 60, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 649763, "bag": 10, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 626006, "bag": 12, "phase": "late (bag 7-19)", "differ": true, "points": 4.291666666666667, "wins": 0.041666666666666664}
+{"seed": 665601, "bag": 7, "phase": "late (bag 7-19)", "differ": true, "points": 7.625, "wins": 0.041666666666666664}
+{"seed": 673520, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 0.0, "wins": 0.0}
+{"seed": 618087, "bag": 39, "phase": "middle (bag 20-59)", "differ": true, "points": 10.5, "wins": -0.125}
+{"seed": 530978, "bag": 74, "phase": "opening (bag >= 60)", "differ": true, "points": 52.541666666666664, "wins": 0.22916666666666666}
+{"seed": 705196, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 0.0, "wins": 0.0}
+{"seed": 681439, "bag": 11, "phase": "late (bag 7-19)", "differ": true, "points": -1.75, "wins": 0.0}
+{"seed": 546816, "bag": 55, "phase": "middle (bag 20-59)", "differ": true, "points": 31.291666666666668, "wins": 0.125}
+{"seed": 736872, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 713115, "bag": 10, "phase": "late (bag 7-19)", "differ": true, "points": -1.875, "wins": -0.041666666666666664}
+{"seed": 768548, "bag": 15, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 657682, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 10.208333333333334, "wins": 0.0}
+{"seed": 792305, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 744791, "bag": 76, "phase": "opening (bag >= 60)", "differ": true, "points": -10.416666666666666, "wins": -0.041666666666666664}
+{"seed": 697277, "bag": 78, "phase": "opening (bag >= 60)", "differ": true, "points": -5.875, "wins": -0.22916666666666666}
+{"seed": 721034, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 15.333333333333334, "wins": -0.041666666666666664}
+{"seed": 800224, "bag": 14, "phase": "late (bag 7-19)", "differ": true, "points": 16.875, "wins": 0.375}
+{"seed": 728953, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 6.458333333333333, "wins": 0.08333333333333333}
+{"seed": 847738, "bag": 8, "phase": "late (bag 7-19)", "differ": true, "points": -30.583333333333332, "wins": -0.125}
+{"seed": 879414, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 887333, "bag": 69, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 776467, "bag": 62, "phase": "opening (bag >= 60)", "differ": true, "points": -6.5, "wins": -0.08333333333333333}
+{"seed": 903171, "bag": 32, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 895252, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 10.875, "wins": 0.125}
+{"seed": 926928, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 919009, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 950685, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 855657, "bag": 69, "phase": "opening (bag >= 60)", "differ": true, "points": 18.166666666666668, "wins": 0.125}
+{"seed": 816062, "bag": 74, "phase": "opening (bag >= 60)", "differ": true, "points": 4.291666666666667, "wins": -0.041666666666666664}
+{"seed": 942766, "bag": 16, "phase": "late (bag 7-19)", "differ": true, "points": -34.458333333333336, "wins": -0.08333333333333333}
+{"seed": 863576, "bag": 39, "phase": "middle (bag 20-59)", "differ": true, "points": 6.666666666666667, "wins": 0.0625}
+{"seed": 990280, "bag": 10, "phase": "late (bag 7-19)", "differ": true, "points": 12.5, "wins": 0.0}
+{"seed": 1006118, "bag": 54, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 808143, "bag": 25, "phase": "middle (bag 20-59)", "differ": true, "points": -9.833333333333334, "wins": 0.16666666666666666}
+{"seed": 1021956, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 0.0, "wins": 0.0}
+{"seed": 1014037, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 1045713, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": -14.0, "wins": 0.0}
+{"seed": 1029875, "bag": 22, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1061551, "bag": 17, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 1069470, "bag": 12, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 998199, "bag": 60, "phase": "opening (bag >= 60)", "differ": true, "points": -33.875, "wins": -0.22916666666666666}
+{"seed": 958604, "bag": 72, "phase": "opening (bag >= 60)", "differ": true, "points": -22.375, "wins": 0.0}
+{"seed": 1109065, "bag": 74, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 982361, "bag": 75, "phase": "opening (bag >= 60)", "differ": true, "points": 12.958333333333334, "wins": 0.020833333333333332}
+{"seed": 1124903, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 966523, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 18.458333333333332, "wins": 0.041666666666666664}
+{"seed": 1140741, "bag": 10, "phase": "late (bag 7-19)", "differ": true, "points": -29.875, "wins": 0.0}
+{"seed": 1116984, "bag": 44, "phase": "middle (bag 20-59)", "differ": true, "points": -18.416666666666668, "wins": -0.125}
+{"seed": 1085308, "bag": 69, "phase": "opening (bag >= 60)", "differ": true, "points": 35.375, "wins": 0.041666666666666664}
+{"seed": 1156579, "bag": 12, "phase": "late (bag 7-19)", "differ": true, "points": 37.083333333333336, "wins": 0.0}
+{"seed": 1180336, "bag": 69, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1188255, "bag": 77, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1219931, "bag": 67, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1227850, "bag": 32, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1212012, "bag": 26, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1235769, "bag": 51, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1101146, "bag": 53, "phase": "middle (bag 20-59)", "differ": true, "points": -7.208333333333333, "wins": 0.0}
+{"seed": 1259526, "bag": 80, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1243688, "bag": 14, "phase": "late (bag 7-19)", "differ": true, "points": -25.166666666666668, "wins": 0.0}
+{"seed": 1275364, "bag": 80, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1251607, "bag": 32, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1283283, "bag": 48, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1291202, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1299121, "bag": 39, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1314959, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 1164498, "bag": 78, "phase": "opening (bag >= 60)", "differ": true, "points": 6.5, "wins": 0.041666666666666664}
+{"seed": 1338716, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 1330797, "bag": 1, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 10.041666666666666, "wins": 0.0}
+{"seed": 1354554, "bag": 15, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 1378311, "bag": 35, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1386230, "bag": 56, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1402068, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 6.75, "wins": 0.0}
+{"seed": 1267445, "bag": 68, "phase": "opening (bag >= 60)", "differ": true, "points": -1.25, "wins": -0.125}
+{"seed": 1172417, "bag": 77, "phase": "opening (bag >= 60)", "differ": true, "points": 24.625, "wins": 0.08333333333333333}
+{"seed": 1449582, "bag": 2, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": -0.6666666666666666, "wins": 0.0}
+{"seed": 1196174, "bag": 54, "phase": "middle (bag 20-59)", "differ": true, "points": 30.833333333333332, "wins": 0.2916666666666667}
+{"seed": 1473339, "bag": 31, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1481258, "bag": 43, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1433744, "bag": 64, "phase": "opening (bag >= 60)", "differ": true, "points": -20.5, "wins": -0.125}
+{"seed": 1409987, "bag": 70, "phase": "opening (bag >= 60)", "differ": true, "points": -15.333333333333334, "wins": -0.08333333333333333}
+{"seed": 1497096, "bag": 26, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1394149, "bag": 51, "phase": "middle (bag 20-59)", "differ": true, "points": -30.125, "wins": -0.16666666666666666}
+{"seed": 1346635, "bag": 54, "phase": "middle (bag 20-59)", "differ": true, "points": 36.166666666666664, "wins": 0.10416666666666667}
+{"seed": 1512934, "bag": 75, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1536691, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 1505015, "bag": 46, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1544610, "bag": 25, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1520853, "bag": 4, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 16.958333333333332, "wins": 0.0}
+{"seed": 1584205, "bag": 47, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1528772, "bag": 53, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1607962, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1592124, "bag": 1, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 13.458333333333334, "wins": 0.0}
+{"seed": 1600043, "bag": 10, "phase": "late (bag 7-19)", "differ": true, "points": -7.875, "wins": 0.0}
+{"seed": 1623800, "bag": 7, "phase": "late (bag 7-19)", "differ": true, "points": 5.75, "wins": 0.0}
+{"seed": 1465420, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -5.75, "wins": -0.08333333333333333}
+{"seed": 1615881, "bag": 7, "phase": "late (bag 7-19)", "differ": true, "points": 6.5, "wins": 0.020833333333333332}
+{"seed": 1647557, "bag": 30, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1655476, "bag": 43, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1679233, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 1702990, "bag": 52, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1718828, "bag": 52, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1710909, "bag": 57, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1695071, "bag": 42, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1726747, "bag": 5, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 1742585, "bag": 66, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1734666, "bag": 19, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 1671314, "bag": 24, "phase": "middle (bag 20-59)", "differ": true, "points": 16.416666666666668, "wins": -0.041666666666666664}
+{"seed": 1750504, "bag": 16, "phase": "late (bag 7-19)", "differ": true, "points": -6.875, "wins": 0.041666666666666664}
+{"seed": 1766342, "bag": 72, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1790099, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 1798018, "bag": 8, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 1552529, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 3.5416666666666665, "wins": 0.08333333333333333}
+{"seed": 1813856, "bag": 69, "phase": "opening (bag >= 60)", "differ": true, "points": -19.125, "wins": 0.125}
+{"seed": 1782180, "bag": 74, "phase": "opening (bag >= 60)", "differ": true, "points": -14.041666666666666, "wins": -0.125}
+{"seed": 1837613, "bag": 34, "phase": "middle (bag 20-59)", "differ": true, "points": -25.958333333333332, "wins": 0.16666666666666666}
+{"seed": 1758423, "bag": 84, "phase": "opening (bag >= 60)", "differ": true, "points": 19.291666666666668, "wins": 0.020833333333333332}
+{"seed": 1805937, "bag": 81, "phase": "opening (bag >= 60)", "differ": true, "points": 54.791666666666664, "wins": 0.20833333333333334}
+{"seed": 1877208, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 6.0, "wins": 0.0}
+{"seed": 1829694, "bag": 70, "phase": "opening (bag >= 60)", "differ": true, "points": 1.875, "wins": 0.041666666666666664}
+{"seed": 1861370, "bag": 19, "phase": "late (bag 7-19)", "differ": true, "points": -3.9166666666666665, "wins": 0.041666666666666664}
+{"seed": 1908884, "bag": 72, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1924722, "bag": 8, "phase": "late (bag 7-19)", "differ": true, "points": 25.0, "wins": 0.375}
+{"seed": 1900965, "bag": 46, "phase": "middle (bag 20-59)", "differ": true, "points": 10.5, "wins": 0.10416666666666667}
+{"seed": 1869289, "bag": 51, "phase": "middle (bag 20-59)", "differ": true, "points": 30.75, "wins": 0.16666666666666666}
+{"seed": 1893046, "bag": 67, "phase": "opening (bag >= 60)", "differ": true, "points": 35.125, "wins": 0.125}
+{"seed": 1853451, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -19.333333333333332, "wins": -0.08333333333333333}
+{"seed": 1916803, "bag": 11, "phase": "late (bag 7-19)", "differ": true, "points": 24.25, "wins": 0.2916666666666667}
+{"seed": 1948479, "bag": 67, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1964317, "bag": 52, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 1956398, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 1972236, "bag": 80, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 1995993, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2003912, "bag": 34, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2019750, "bag": 8, "phase": "late (bag 7-19)", "differ": true, "points": 26.291666666666668, "wins": 0.0}
+{"seed": 2027669, "bag": 18, "phase": "late (bag 7-19)", "differ": true, "points": -9.583333333333334, "wins": -0.16666666666666666}
+{"seed": 2035588, "bag": 9, "phase": "late (bag 7-19)", "differ": true, "points": -20.625, "wins": -0.041666666666666664}
+{"seed": 2059345, "bag": 59, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2083102, "bag": 53, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2011831, "bag": 59, "phase": "middle (bag 20-59)", "differ": true, "points": -26.666666666666668, "wins": 0.020833333333333332}
+{"seed": 2098940, "bag": 26, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2106859, "bag": 74, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2067264, "bag": 19, "phase": "late (bag 7-19)", "differ": true, "points": -8.458333333333334, "wins": 0.0}
+{"seed": 2114778, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 2075183, "bag": 11, "phase": "late (bag 7-19)", "differ": true, "points": 5.75, "wins": 0.08333333333333333}
+{"seed": 2091021, "bag": 59, "phase": "middle (bag 20-59)", "differ": true, "points": -27.083333333333332, "wins": 0.0}
+{"seed": 2043507, "bag": 64, "phase": "opening (bag >= 60)", "differ": true, "points": -0.25, "wins": -0.08333333333333333}
+{"seed": 1932641, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 4.083333333333333, "wins": -0.041666666666666664}
+{"seed": 2162292, "bag": 19, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 2170211, "bag": 46, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2130616, "bag": 12, "phase": "late (bag 7-19)", "differ": true, "points": -3.7916666666666665, "wins": 0.0}
+{"seed": 2138535, "bag": 25, "phase": "middle (bag 20-59)", "differ": true, "points": 22.541666666666668, "wins": 0.125}
+{"seed": 2146454, "bag": 79, "phase": "opening (bag >= 60)", "differ": true, "points": -6.208333333333333, "wins": -0.125}
+{"seed": 2193968, "bag": 71, "phase": "opening (bag >= 60)", "differ": true, "points": 5.916666666666667, "wins": 0.16666666666666666}
+{"seed": 2233563, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 2225644, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 2241482, "bag": 24, "phase": "middle (bag 20-59)", "differ": true, "points": 19.625, "wins": 0.375}
+{"seed": 2281077, "bag": 4, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 9.833333333333334, "wins": 0.125}
+{"seed": 2273158, "bag": 27, "phase": "middle (bag 20-59)", "differ": true, "points": -4.291666666666667, "wins": 0.041666666666666664}
+{"seed": 2122697, "bag": 55, "phase": "middle (bag 20-59)", "differ": true, "points": 20.166666666666668, "wins": 0.0625}
+{"seed": 2288996, "bag": 77, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2201887, "bag": 63, "phase": "opening (bag >= 60)", "differ": true, "points": -13.583333333333334, "wins": 0.0}
+{"seed": 2186049, "bag": 58, "phase": "middle (bag 20-59)", "differ": true, "points": 23.333333333333332, "wins": 0.020833333333333332}
+{"seed": 2344429, "bag": 29, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2368186, "bag": 54, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2376105, "bag": 27, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2391943, "bag": 65, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2328591, "bag": 12, "phase": "late (bag 7-19)", "differ": true, "points": 9.708333333333334, "wins": -0.125}
+{"seed": 2415700, "bag": 76, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2320672, "bag": 29, "phase": "middle (bag 20-59)", "differ": true, "points": -9.75, "wins": -0.125}
+{"seed": 2296915, "bag": 41, "phase": "middle (bag 20-59)", "differ": true, "points": 33.375, "wins": 0.0}
+{"seed": 2407781, "bag": 18, "phase": "late (bag 7-19)", "differ": true, "points": -24.833333333333332, "wins": -0.125}
+{"seed": 2399862, "bag": 81, "phase": "opening (bag >= 60)", "differ": true, "points": -2.4166666666666665, "wins": -0.041666666666666664}
+{"seed": 2518647, "bag": 66, "phase": "opening (bag >= 60)", "differ": true, "points": -31.916666666666668, "wins": 0.041666666666666664}
+{"seed": 2384024, "bag": 23, "phase": "middle (bag 20-59)", "differ": true, "points": -11.958333333333334, "wins": -0.10416666666666667}
+{"seed": 2471133, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 17.458333333333332, "wins": 0.08333333333333333}
+{"seed": 2534485, "bag": 51, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2574080, "bag": 17, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 2463214, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 41.833333333333336, "wins": 0.14583333333333334}
+{"seed": 2510728, "bag": 70, "phase": "opening (bag >= 60)", "differ": true, "points": 50.5, "wins": 0.125}
+{"seed": 2566161, "bag": 33, "phase": "middle (bag 20-59)", "differ": true, "points": -7.708333333333333, "wins": 0.0}
+{"seed": 2589918, "bag": 14, "phase": "late (bag 7-19)", "differ": true, "points": 6.416666666666667, "wins": 0.0}
+{"seed": 2613675, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 2621594, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 2597837, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": -3.6666666666666665, "wins": 0.0}
+{"seed": 2605756, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 34.0, "wins": 0.0}
+{"seed": 2629513, "bag": 14, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 2581999, "bag": 30, "phase": "middle (bag 20-59)", "differ": true, "points": -6.458333333333333, "wins": -0.08333333333333333}
+{"seed": 2645351, "bag": 9, "phase": "late (bag 7-19)", "differ": true, "points": -3.75, "wins": 0.0}
+{"seed": 2692865, "bag": 55, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2653270, "bag": 56, "phase": "middle (bag 20-59)", "differ": true, "points": -33.708333333333336, "wins": -0.020833333333333332}
+{"seed": 2716622, "bag": 31, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2724541, "bag": 35, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2669108, "bag": 46, "phase": "middle (bag 20-59)", "differ": true, "points": -0.25, "wins": 0.08333333333333333}
+{"seed": 2740379, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 4.0, "wins": 0.0}
+{"seed": 2732460, "bag": 79, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2677027, "bag": 31, "phase": "middle (bag 20-59)", "differ": true, "points": -8.791666666666666, "wins": -0.041666666666666664}
+{"seed": 2748298, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 24.0, "wins": 0.0}
+{"seed": 2772055, "bag": 80, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2661189, "bag": 29, "phase": "middle (bag 20-59)", "differ": true, "points": 7.666666666666667, "wins": 0.20833333333333334}
+{"seed": 2779974, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 8.0, "wins": 0.0}
+{"seed": 2795812, "bag": 26, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2819569, "bag": 72, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2637432, "bag": 77, "phase": "opening (bag >= 60)", "differ": true, "points": 9.875, "wins": 0.08333333333333333}
+{"seed": 2859164, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 2708703, "bag": 70, "phase": "opening (bag >= 60)", "differ": true, "points": -7.666666666666667, "wins": 0.041666666666666664}
+{"seed": 2851245, "bag": 48, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2890840, "bag": 39, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2898759, "bag": 30, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2922516, "bag": 70, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2906678, "bag": 7, "phase": "late (bag 7-19)", "differ": true, "points": 2.9583333333333335, "wins": 0.0}
+{"seed": 2946273, "bag": 40, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2803731, "bag": 37, "phase": "middle (bag 20-59)", "differ": true, "points": -19.291666666666668, "wins": -0.125}
+{"seed": 2787893, "bag": 41, "phase": "middle (bag 20-59)", "differ": true, "points": -5.833333333333333, "wins": 0.0}
+{"seed": 2962111, "bag": 42, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2938354, "bag": 67, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 2970030, "bag": 40, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 2985868, "bag": 42, "phase": "middle (bag 20-59)", "differ": true, "points": -5.458333333333333, "wins": -0.08333333333333333}
+{"seed": 3001706, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 7.708333333333333, "wins": 0.2916666666666667}
+{"seed": 2954192, "bag": 14, "phase": "late (bag 7-19)", "differ": true, "points": 11.083333333333334, "wins": 0.0}
+{"seed": 2811650, "bag": 13, "phase": "late (bag 7-19)", "differ": true, "points": -5.958333333333333, "wins": 0.041666666666666664}
+{"seed": 3025463, "bag": 80, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3017544, "bag": 20, "phase": "middle (bag 20-59)", "differ": true, "points": 4.75, "wins": 0.0}
+{"seed": 2930435, "bag": 56, "phase": "middle (bag 20-59)", "differ": true, "points": 3.1666666666666665, "wins": 0.08333333333333333}
+{"seed": 3072977, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3080896, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 18.0, "wins": 0.0}
+{"seed": 3009625, "bag": 13, "phase": "late (bag 7-19)", "differ": true, "points": -4.291666666666667, "wins": -0.041666666666666664}
+{"seed": 3065058, "bag": 13, "phase": "late (bag 7-19)", "differ": true, "points": -18.083333333333332, "wins": 0.041666666666666664}
+{"seed": 3088815, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3096734, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3104653, "bag": 23, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3120491, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 9.0, "wins": 0.0}
+{"seed": 3112572, "bag": 45, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3144248, "bag": 47, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3152167, "bag": 51, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3160086, "bag": 9, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 3168005, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": -3.0, "wins": 0.0}
+{"seed": 3041301, "bag": 73, "phase": "opening (bag >= 60)", "differ": true, "points": 15.125, "wins": 0.10416666666666667}
+{"seed": 2993787, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -35.208333333333336, "wins": -0.2916666666666667}
+{"seed": 3183843, "bag": 25, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3191762, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 13.0, "wins": 0.0}
+{"seed": 3033382, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -24.5, "wins": -0.041666666666666664}
+{"seed": 3207600, "bag": 29, "phase": "middle (bag 20-59)", "differ": true, "points": 25.083333333333332, "wins": 0.16666666666666666}
+{"seed": 3223438, "bag": 38, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3175924, "bag": 16, "phase": "late (bag 7-19)", "differ": true, "points": 11.333333333333334, "wins": 0.041666666666666664}
+{"seed": 3128410, "bag": 75, "phase": "opening (bag >= 60)", "differ": true, "points": -5.625, "wins": 0.0}
+{"seed": 3255114, "bag": 25, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3263033, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3215519, "bag": 30, "phase": "middle (bag 20-59)", "differ": true, "points": 26.375, "wins": 0.1875}
+{"seed": 3278871, "bag": 63, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3294709, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 0.0, "wins": 0.0}
+{"seed": 3231357, "bag": 79, "phase": "opening (bag >= 60)", "differ": true, "points": -28.291666666666668, "wins": -0.14583333333333334}
+{"seed": 3136329, "bag": 74, "phase": "opening (bag >= 60)", "differ": true, "points": -14.583333333333334, "wins": -0.08333333333333333}
+{"seed": 3350142, "bag": 76, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3358061, "bag": 49, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3365980, "bag": 53, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3239276, "bag": 33, "phase": "middle (bag 20-59)", "differ": true, "points": -48.375, "wins": 0.0}
+{"seed": 3373899, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 7.958333333333333, "wins": -0.041666666666666664}
+{"seed": 3389737, "bag": 12, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 3397656, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3381818, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 10.625, "wins": 0.0}
+{"seed": 3429332, "bag": 80, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3270952, "bag": 80, "phase": "opening (bag >= 60)", "differ": true, "points": -24.583333333333332, "wins": -0.16666666666666666}
+{"seed": 3342223, "bag": 75, "phase": "opening (bag >= 60)", "differ": true, "points": 30.333333333333332, "wins": 0.125}
+{"seed": 3437251, "bag": 14, "phase": "late (bag 7-19)", "differ": true, "points": -22.458333333333332, "wins": -0.20833333333333334}
+{"seed": 3326385, "bag": 77, "phase": "opening (bag >= 60)", "differ": true, "points": 17.208333333333332, "wins": 0.08333333333333333}
+{"seed": 3453089, "bag": 13, "phase": "late (bag 7-19)", "differ": true, "points": -22.125, "wins": 0.0}
+{"seed": 3461008, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3508522, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3492684, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 3.0, "wins": 0.0}
+{"seed": 3524360, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3540198, "bag": 24, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3484765, "bag": 11, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 3548117, "bag": 57, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3500603, "bag": 37, "phase": "middle (bag 20-59)", "differ": true, "points": -12.458333333333334, "wins": 0.0}
+{"seed": 3532279, "bag": 39, "phase": "middle (bag 20-59)", "differ": true, "points": 13.166666666666666, "wins": 0.0}
+{"seed": 3571874, "bag": 13, "phase": "late (bag 7-19)", "differ": true, "points": 4.708333333333333, "wins": 0.14583333333333334}
+{"seed": 3405575, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -23.291666666666668, "wins": 0.041666666666666664}
+{"seed": 3611469, "bag": 77, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3603550, "bag": 18, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 3619388, "bag": 86, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3627307, "bag": 4, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 3635226, "bag": 15, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 3643145, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3658983, "bag": 21, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3476846, "bag": 56, "phase": "middle (bag 20-59)", "differ": true, "points": -45.375, "wins": -0.2916666666666667}
+{"seed": 3690659, "bag": 55, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3698578, "bag": 75, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3730254, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 5.5, "wins": 0.125}
+{"seed": 3595631, "bag": 35, "phase": "middle (bag 20-59)", "differ": true, "points": -13.666666666666666, "wins": -0.041666666666666664}
+{"seed": 3651064, "bag": 46, "phase": "middle (bag 20-59)", "differ": true, "points": 0.0, "wins": 0.125}
+{"seed": 3738173, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3754011, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3722335, "bag": 26, "phase": "middle (bag 20-59)", "differ": true, "points": -13.083333333333334, "wins": 0.0}
+{"seed": 3563955, "bag": 78, "phase": "opening (bag >= 60)", "differ": true, "points": -21.708333333333332, "wins": -0.041666666666666664}
+{"seed": 3666902, "bag": 15, "phase": "late (bag 7-19)", "differ": true, "points": -6.291666666666667, "wins": 0.0}
+{"seed": 3777768, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3793606, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3825282, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 3833201, "bag": 24, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3856958, "bag": 64, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3872796, "bag": 81, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3880715, "bag": 74, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3888634, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": -9.0, "wins": 0.0}
+{"seed": 3896553, "bag": 76, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3769849, "bag": 30, "phase": "middle (bag 20-59)", "differ": true, "points": -12.541666666666666, "wins": -0.2916666666666667}
+{"seed": 3928229, "bag": 2, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 3864877, "bag": 34, "phase": "middle (bag 20-59)", "differ": true, "points": -3.8333333333333335, "wins": 0.125}
+{"seed": 3951986, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3809444, "bag": 36, "phase": "middle (bag 20-59)", "differ": true, "points": 12.541666666666666, "wins": 0.125}
+{"seed": 3936148, "bag": 5, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 3983662, "bag": 63, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4007419, "bag": 28, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4015338, "bag": 42, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 3967824, "bag": 61, "phase": "opening (bag >= 60)", "differ": true, "points": -22.333333333333332, "wins": 0.041666666666666664}
+{"seed": 4039095, "bag": 66, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4031176, "bag": 65, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4047014, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 4054933, "bag": 20, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4070771, "bag": 60, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3920310, "bag": 15, "phase": "late (bag 7-19)", "differ": true, "points": -13.166666666666666, "wins": 0.041666666666666664}
+{"seed": 3944067, "bag": 61, "phase": "opening (bag >= 60)", "differ": true, "points": 2.5833333333333335, "wins": 0.041666666666666664}
+{"seed": 4086609, "bag": 19, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 4094528, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3841120, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 16.375, "wins": 0.125}
+{"seed": 4102447, "bag": 49, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4126204, "bag": 12, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 4062852, "bag": 15, "phase": "late (bag 7-19)", "differ": true, "points": -20.25, "wins": -0.08333333333333333}
+{"seed": 4118285, "bag": 5, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 9.375, "wins": 0.0}
+{"seed": 4134123, "bag": 16, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 4142042, "bag": 22, "phase": "middle (bag 20-59)", "differ": true, "points": -0.75, "wins": 0.0}
+{"seed": 4149961, "bag": 7, "phase": "late (bag 7-19)", "differ": true, "points": -4.166666666666667, "wins": 0.16666666666666666}
+{"seed": 4157880, "bag": 55, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4181637, "bag": 75, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4189556, "bag": 69, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 3991581, "bag": 46, "phase": "middle (bag 20-59)", "differ": true, "points": 5.625, "wins": 0.125}
+{"seed": 4197475, "bag": 63, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4213313, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4078690, "bag": 45, "phase": "middle (bag 20-59)", "differ": true, "points": -17.375, "wins": 0.125}
+{"seed": 4205394, "bag": 16, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 4221232, "bag": 30, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4244989, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 27.0, "wins": 0.0}
+{"seed": 4268746, "bag": 82, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4173718, "bag": 24, "phase": "middle (bag 20-59)", "differ": true, "points": -29.416666666666668, "wins": 0.0}
+{"seed": 4260827, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 4229151, "bag": 5, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 6.0, "wins": 0.041666666666666664}
+{"seed": 4237070, "bag": 8, "phase": "late (bag 7-19)", "differ": true, "points": -25.041666666666668, "wins": 0.0}
+{"seed": 4308341, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 4276665, "bag": 29, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4300422, "bag": 19, "phase": "late (bag 7-19)", "differ": true, "points": 12.541666666666666, "wins": 0.125}
+{"seed": 4340017, "bag": 77, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4292503, "bag": 32, "phase": "middle (bag 20-59)", "differ": true, "points": 2.5416666666666665, "wins": 0.08333333333333333}
+{"seed": 4355855, "bag": 63, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4363774, "bag": 86, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4387531, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": -2.0, "wins": 0.0}
+{"seed": 4284584, "bag": 36, "phase": "middle (bag 20-59)", "differ": true, "points": 5.041666666666667, "wins": 0.08333333333333333}
+{"seed": 4165799, "bag": 46, "phase": "middle (bag 20-59)", "differ": true, "points": -5.958333333333333, "wins": 0.020833333333333332}
+{"seed": 4427126, "bag": 68, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4435045, "bag": 78, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4411288, "bag": 9, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 4442964, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 4450883, "bag": 68, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4458802, "bag": 27, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4466721, "bag": 67, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4419207, "bag": 36, "phase": "middle (bag 20-59)", "differ": true, "points": -16.5, "wins": 0.041666666666666664}
+{"seed": 4474640, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 19.0, "wins": 0.0}
+{"seed": 4498397, "bag": 22, "phase": "middle (bag 20-59)", "differ": true, "points": -24.041666666666668, "wins": -0.16666666666666666}
+{"seed": 4482559, "bag": 23, "phase": "middle (bag 20-59)", "differ": true, "points": -6.041666666666667, "wins": 0.0}
+{"seed": 4514235, "bag": 59, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4332098, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 19.333333333333332, "wins": -0.041666666666666664}
+{"seed": 4530073, "bag": 11, "phase": "late (bag 7-19)", "differ": true, "points": 3.3333333333333335, "wins": 0.041666666666666664}
+{"seed": 4316260, "bag": 61, "phase": "opening (bag >= 60)", "differ": true, "points": -22.083333333333332, "wins": -0.20833333333333334}
+{"seed": 4569668, "bag": 63, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4601344, "bag": 47, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4395450, "bag": 73, "phase": "opening (bag >= 60)", "differ": true, "points": -16.458333333333332, "wins": -0.125}
+{"seed": 4617182, "bag": 35, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4648858, "bag": 81, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4553830, "bag": 35, "phase": "middle (bag 20-59)", "differ": true, "points": -12.75, "wins": 0.0}
+{"seed": 4656777, "bag": 28, "phase": "middle (bag 20-59)", "differ": true, "points": 15.458333333333334, "wins": 0.125}
+{"seed": 4672615, "bag": 29, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4696372, "bag": 45, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4704291, "bag": 28, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4712210, "bag": 65, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4545911, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 40.875, "wins": 0.08333333333333333}
+{"seed": 4728048, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 4561749, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -18.958333333333332, "wins": -0.1875}
+{"seed": 4664696, "bag": 73, "phase": "opening (bag >= 60)", "differ": true, "points": 31.333333333333332, "wins": 0.08333333333333333}
+{"seed": 4743886, "bag": 13, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 4585506, "bag": 52, "phase": "middle (bag 20-59)", "differ": true, "points": 57.541666666666664, "wins": 0.16666666666666666}
+{"seed": 4759724, "bag": 23, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4775562, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 19.0, "wins": 0.0}
+{"seed": 4767643, "bag": 48, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4783481, "bag": 55, "phase": "middle (bag 20-59)", "differ": true, "points": 0.375, "wins": -0.020833333333333332}
+{"seed": 4680534, "bag": 73, "phase": "opening (bag >= 60)", "differ": true, "points": -12.0, "wins": -0.020833333333333332}
+{"seed": 4720129, "bag": 72, "phase": "opening (bag >= 60)", "differ": true, "points": -1.2083333333333333, "wins": -0.10416666666666667}
+{"seed": 4815157, "bag": 11, "phase": "late (bag 7-19)", "differ": true, "points": 6.708333333333333, "wins": 0.020833333333333332}
+{"seed": 4807238, "bag": 21, "phase": "middle (bag 20-59)", "differ": true, "points": 26.666666666666668, "wins": 0.125}
+{"seed": 4838914, "bag": 41, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4799319, "bag": 13, "phase": "late (bag 7-19)", "differ": true, "points": -2.3333333333333335, "wins": -0.041666666666666664}
+{"seed": 4854752, "bag": 20, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4823076, "bag": 7, "phase": "late (bag 7-19)", "differ": true, "points": 27.166666666666668, "wins": 0.2916666666666667}
+{"seed": 4791400, "bag": 57, "phase": "middle (bag 20-59)", "differ": true, "points": 10.833333333333334, "wins": 0.20833333333333334}
+{"seed": 4894347, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 4870590, "bag": 8, "phase": "late (bag 7-19)", "differ": true, "points": -23.375, "wins": 0.0}
+{"seed": 4886428, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 4902266, "bag": 33, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4918104, "bag": 61, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4926023, "bag": 49, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4933942, "bag": 64, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 4751805, "bag": 47, "phase": "middle (bag 20-59)", "differ": true, "points": -17.208333333333332, "wins": 0.08333333333333333}
+{"seed": 4941861, "bag": 57, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4957699, "bag": 37, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4981456, "bag": 39, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 4989375, "bag": 70, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 5005213, "bag": 36, "phase": "middle (bag 20-59)", "differ": true, "points": 22.083333333333332, "wins": 0.16666666666666666}
+{"seed": 4997294, "bag": 23, "phase": "middle (bag 20-59)", "differ": true, "points": 15.166666666666666, "wins": 0.08333333333333333}
+{"seed": 4910185, "bag": 81, "phase": "opening (bag >= 60)", "differ": true, "points": -44.333333333333336, "wins": -0.20833333333333334}
+{"seed": 4878509, "bag": 55, "phase": "middle (bag 20-59)", "differ": true, "points": 4.666666666666667, "wins": 0.125}
+{"seed": 4846833, "bag": 44, "phase": "middle (bag 20-59)", "differ": true, "points": 15.875, "wins": 0.20833333333333334}
+{"seed": 5013132, "bag": 15, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 4973537, "bag": 18, "phase": "late (bag 7-19)", "differ": true, "points": -15.833333333333334, "wins": -0.08333333333333333}
+{"seed": 5036889, "bag": 73, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 5028970, "bag": 30, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5060646, "bag": 81, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 5068565, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 5076484, "bag": 81, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 5108160, "bag": 10, "phase": "late (bag 7-19)", "differ": true, "points": -20.875, "wins": -0.3125}
+{"seed": 5116079, "bag": 29, "phase": "middle (bag 20-59)", "differ": true, "points": 17.291666666666668, "wins": -0.0625}
+{"seed": 5123998, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 5147755, "bag": 27, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5084403, "bag": 46, "phase": "middle (bag 20-59)", "differ": true, "points": 7.708333333333333, "wins": -0.0625}
+{"seed": 5131917, "bag": 23, "phase": "middle (bag 20-59)", "differ": true, "points": 8.791666666666666, "wins": 0.16666666666666666}
+{"seed": 5155674, "bag": 26, "phase": "middle (bag 20-59)", "differ": true, "points": 23.333333333333332, "wins": 0.0}
+{"seed": 5171512, "bag": 81, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 5179431, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 5052727, "bag": 61, "phase": "opening (bag >= 60)", "differ": true, "points": -2.5833333333333335, "wins": 0.041666666666666664}
+{"seed": 5187350, "bag": 15, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 5021051, "bag": 67, "phase": "opening (bag >= 60)", "differ": true, "points": -42.875, "wins": -0.20833333333333334}
+{"seed": 5195269, "bag": 32, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5211107, "bag": 6, "phase": "pre-endgame (bag 1-6)", "differ": false}
+{"seed": 5234864, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 5092322, "bag": 83, "phase": "opening (bag >= 60)", "differ": true, "points": -15.875, "wins": 0.041666666666666664}
+{"seed": 5266540, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 5250702, "bag": 51, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5282378, "bag": 26, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5306135, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 2.375, "wins": -0.041666666666666664}
+{"seed": 5163593, "bag": 42, "phase": "middle (bag 20-59)", "differ": true, "points": -17.5, "wins": 0.041666666666666664}
+{"seed": 5321973, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 7.0, "wins": 0.0}
+{"seed": 5314054, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 2.0, "wins": 0.0}
+{"seed": 5298216, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 36.791666666666664, "wins": 0.4375}
+{"seed": 5345730, "bag": 60, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 5329892, "bag": 1, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 16.708333333333332, "wins": 0.0}
+{"seed": 5361568, "bag": 50, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5369487, "bag": 4, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 16.541666666666668, "wins": 0.375}
+{"seed": 5274459, "bag": 63, "phase": "opening (bag >= 60)", "differ": true, "points": -0.375, "wins": 0.0}
+{"seed": 5409082, "bag": 59, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5203188, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 5.833333333333333, "wins": 0.0}
+{"seed": 5290297, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -33.5, "wins": -0.2916666666666667}
+{"seed": 5337811, "bag": 46, "phase": "middle (bag 20-59)", "differ": true, "points": 8.833333333333334, "wins": 0.0}
+{"seed": 5448677, "bag": 17, "phase": "late (bag 7-19)", "differ": true, "points": 17.208333333333332, "wins": 0.08333333333333333}
+{"seed": 5456596, "bag": 57, "phase": "middle (bag 20-59)", "differ": true, "points": -28.0, "wins": -0.3333333333333333}
+{"seed": 5424920, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -22.666666666666668, "wins": -0.25}
+{"seed": 5417001, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": -10.416666666666666, "wins": -0.020833333333333332}
+{"seed": 5432839, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 21.875, "wins": 0.08333333333333333}
+{"seed": 5512029, "bag": 57, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5527867, "bag": 49, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5535786, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 4.0, "wins": 0.0}
+{"seed": 5543705, "bag": 21, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5488272, "bag": 23, "phase": "middle (bag 20-59)", "differ": true, "points": 8.5, "wins": 0.041666666666666664}
+{"seed": 5567462, "bag": 43, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5591219, "bag": 9, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 5559543, "bag": 8, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 5583300, "bag": 16, "phase": "late (bag 7-19)", "differ": true, "points": 0.625, "wins": 0.0}
+{"seed": 5638733, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 5630814, "bag": 24, "phase": "middle (bag 20-59)", "differ": true, "points": -1.5416666666666667, "wins": -0.125}
+{"seed": 5654571, "bag": 54, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5662490, "bag": 48, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5678328, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 5519948, "bag": 47, "phase": "middle (bag 20-59)", "differ": true, "points": -10.583333333333334, "wins": -0.16666666666666666}
+{"seed": 5464515, "bag": 72, "phase": "opening (bag >= 60)", "differ": true, "points": -28.083333333333332, "wins": -0.020833333333333332}
+{"seed": 5686247, "bag": 46, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5694166, "bag": 15, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 5472434, "bag": 70, "phase": "opening (bag >= 60)", "differ": true, "points": 67.0, "wins": 0.25}
+{"seed": 5710004, "bag": 9, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 5725842, "bag": 43, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5733761, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": -2.0, "wins": 0.0}
+{"seed": 5749599, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 5622895, "bag": 45, "phase": "middle (bag 20-59)", "differ": true, "points": 7.75, "wins": -0.08333333333333333}
+{"seed": 5765437, "bag": 63, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 5789194, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 15.0, "wins": 0.0}
+{"seed": 5670409, "bag": 29, "phase": "middle (bag 20-59)", "differ": true, "points": -33.375, "wins": 0.0}
+{"seed": 5781275, "bag": 21, "phase": "middle (bag 20-59)", "differ": true, "points": -27.916666666666668, "wins": 0.0}
+{"seed": 5828789, "bag": 18, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 5702085, "bag": 59, "phase": "middle (bag 20-59)", "differ": true, "points": -5.75, "wins": 0.041666666666666664}
+{"seed": 5741680, "bag": 56, "phase": "middle (bag 20-59)", "differ": true, "points": 5.5, "wins": -0.041666666666666664}
+{"seed": 5884222, "bag": 21, "phase": "middle (bag 20-59)", "differ": true, "points": -23.25, "wins": 0.0}
+{"seed": 5773356, "bag": 78, "phase": "opening (bag >= 60)", "differ": true, "points": 26.208333333333332, "wins": 0.125}
+{"seed": 5915898, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 10.0, "wins": 0.0}
+{"seed": 5923817, "bag": 13, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 5836708, "bag": 56, "phase": "middle (bag 20-59)", "differ": true, "points": 3.5, "wins": 0.08333333333333333}
+{"seed": 5931736, "bag": 47, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5892141, "bag": 66, "phase": "opening (bag >= 60)", "differ": true, "points": 7.458333333333333, "wins": 0.16666666666666666}
+{"seed": 5907979, "bag": 41, "phase": "middle (bag 20-59)", "differ": true, "points": -1.0416666666666667, "wins": -0.041666666666666664}
+{"seed": 5955493, "bag": 16, "phase": "late (bag 7-19)", "differ": true, "points": 11.416666666666666, "wins": 0.0}
+{"seed": 5820870, "bag": 72, "phase": "opening (bag >= 60)", "differ": true, "points": -2.5416666666666665, "wins": 0.0}
+{"seed": 5987169, "bag": 54, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5852546, "bag": 64, "phase": "opening (bag >= 60)", "differ": true, "points": 23.833333333333332, "wins": 0.16666666666666666}
+{"seed": 6010926, "bag": 56, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 6018845, "bag": 48, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5979250, "bag": 10, "phase": "late (bag 7-19)", "differ": true, "points": 4.458333333333333, "wins": 0.041666666666666664}
+{"seed": 6026764, "bag": 72, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 6042602, "bag": 54, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 6003007, "bag": 31, "phase": "middle (bag 20-59)", "differ": true, "points": 0.375, "wins": -0.08333333333333333}
+{"seed": 6066359, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 46.0, "wins": 0.0}
+{"seed": 6050521, "bag": 3, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": 13.416666666666666, "wins": 0.10416666666666667}
+{"seed": 5939655, "bag": 86, "phase": "opening (bag >= 60)", "differ": true, "points": 25.25, "wins": 0.041666666666666664}
+{"seed": 6090116, "bag": 74, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 6098035, "bag": 73, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 6105954, "bag": 27, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 5963412, "bag": 81, "phase": "opening (bag >= 60)", "differ": true, "points": -10.166666666666666, "wins": -0.08333333333333333}
+{"seed": 6113873, "bag": 7, "phase": "late (bag 7-19)", "differ": true, "points": -11.625, "wins": 0.0}
+{"seed": 5995088, "bag": 82, "phase": "opening (bag >= 60)", "differ": true, "points": 8.0, "wins": 0.08333333333333333}
+{"seed": 6082197, "bag": 14, "phase": "late (bag 7-19)", "differ": true, "points": -20.5, "wins": 0.0}
+{"seed": 6145549, "bag": 82, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 6161387, "bag": 25, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 6200982, "bag": 60, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 6074278, "bag": 55, "phase": "middle (bag 20-59)", "differ": true, "points": -17.0, "wins": -0.08333333333333333}
+{"seed": 6216820, "bag": 8, "phase": "late (bag 7-19)", "differ": false}
+{"seed": 6224739, "bag": 58, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 6232658, "bag": 0, "phase": "endgame (bag 0)", "differ": false}
+{"seed": 6248496, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": 0.0, "wins": 0.0}
+{"seed": 6256415, "bag": 0, "phase": "endgame (bag 0)", "differ": true, "points": -13.0, "wins": 0.0}
+{"seed": 6264334, "bag": 5, "phase": "pre-endgame (bag 1-6)", "differ": true, "points": -9.083333333333334, "wins": 0.0}
+{"seed": 6169306, "bag": 72, "phase": "opening (bag >= 60)", "differ": true, "points": 32.166666666666664, "wins": 0.125}
+{"seed": 6288091, "bag": 39, "phase": "middle (bag 20-59)", "differ": false}
+{"seed": 6129711, "bag": 56, "phase": "middle (bag 20-59)", "differ": true, "points": -28.333333333333332, "wins": -0.20833333333333334}
+{"seed": 6296010, "bag": 72, "phase": "opening (bag >= 60)", "differ": false}
+{"seed": 6153468, "bag": 76, "phase": "opening (bag >= 60)", "differ": true, "points": -2.875, "wins": 0.041666666666666664}

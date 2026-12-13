@@ -1,0 +1,22 @@
+{
+  "python": "3.11.18",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "torch": "2.6.0+cu124",
+  "numpy": "2.4.6",
+  "cuda_available": true,
+  "cpu_count": 32,
+  "slurm_job_id": null,
+  "slurm_cpus_per_task": null,
+  "hostname": "rcs-gpu2",
+  "cuda_version": "12.4",
+  "gpu_name": "NVIDIA H100 NVL",
+  "gpu_memory_gb": 93.09,
+  "cudnn": 90100,
+  "bf16_supported": true,
+  "git_commit": "cd3f474dfd5a3827d713744ad5bb4f74adadb25e",
+  "git_dirty": true,
+  "device": "cuda",
+  "time": "2026-11-27T18:25:35+0000",
+  "parameters": 1001285,
+  "replay_bytes": 1035000000
+}
