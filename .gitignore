@@ -47,3 +47,4 @@ __pycache__/
 /dqn/*.pt
 /results/explain/*magpie_leaves.csv
 /results/signal/*.model.pt
+/paper/

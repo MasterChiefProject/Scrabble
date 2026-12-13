@@ -140,7 +140,7 @@ Worked example (illustrative numbers, λ = 0.7). Our move at turn i, spread +10.
 
 ## 13. Findings: how strong is it? — charts `02_learning_curve.png`, `05_best_model_vs_engines.png`, `06_preendgame_search.png`, `09_scale.png`
 - From random weights to Quackle-level in **15 iterations (about 15 hours)**, then a plateau at 43–50% against the championship player.
-- Best result: **49.1% [46.1, 52.2] over 1,000 games** against Quackle championship (iteration 50 + exact 1-tile pre-endgame solver), average margin +7 points. Network alone: 43.1%.
+- Best result: **49.1% [46.1, 52.2] over 1,000 games** against Quackle championship (iteration 50 + exact 1-tile pre-endgame solver), average margin +7 points. Network alone: 43.1%. Caveat: paired tests suggest the solver is worth ~+0.7 points, so most of that 6-point jump is luck.
 - Macondo static: 47.1% (51.6% with pegsim), 400 games each. Macondo's simming bot: 37.4% [32.8, 42.2], margin −26, with pegsim (400 games; it sims up to 100 candidates per move and solves pre-endgames and endgames exactly; ~38 min of one CPU core per game). MAGPIE (10 s of simulation per move, pre-endgame solver at 1–4 tiles, endgame solver): 35.0% [30.5, 39.8], margin −25.5, with pegsim. The Macondo simming bot match with the 1-tile solver only: pending.
 - All with a network ~100× smaller than AlphaZero's, trained on ~300× fewer games (AlphaZero figures *approx.*), and no simulation before the last 7 tiles.
 
@@ -169,10 +169,11 @@ Worked example (illustrative numbers, λ = 0.7). Our move at turn i, spread +10.
 - **Pre-endgame (1–6 tiles in bag)**: −5.6% win chance per position, **~55% of the whole deficit**. **Endgame**: ~20%.
 - Why: Quackle switches to simulating every candidate to the end of the game at ≤14 tiles in the bag; Corvid kept making one-move network estimates. These are the moves where exact tile counting (who goes out first, which tiles get stuck) matters most.
 - What the experiments taught us:
-  - Exact search helps: the 1-tile pre-endgame solver took 43.1% → 49.1%.
+  - Exact search helps a little: the 1-tile pre-endgame solver took 43.1% → 49.1% in full games, but paired-position tests put it at about +0.7 points, and it gave corvid2 nothing (45.0% without vs 43.4% with, same deals). The jump was mostly noise.
+  - Late-game search tested on paired positions (Dec 6): big-budget endgame solver +0.7 ± 0.3; pegsim at bag ≤ 4 +2.6 ± 0.6; exact 2-tile solver +1.2 ± 0.5. Worth about +3–4 points per game in total: real, but nowhere near the 25-point deficit to MAGPIE.
   - Search that plays positions out with our own network inherits the network's errors; more simulation (4× budget) added nothing, and mid-game lookahead hurt.
   - pegsim (simulation to the end) helped +3.7 points in paired tests but not in full games (47.5%).
-- **The ceiling**: the network's judgement already matches Quackle's mid-game; what remains is search in the last few tiles plus the luck floor of the game. More training did not help (iterations 50–100 were no better), and a small network may limit how well it judges endings. Running now: a fine-tune on searched moves, then possibly a bigger network.
+- **The ceiling**: the network's judgement already matches Quackle's mid-game; what remains is search in the last few tiles plus the luck floor of the game. More training did not help (iterations 50–100 were no better), and a small network may limit how well it judges endings. Neither a fine-tune on searched moves (≤2 points) nor an 8× bigger network with lower-noise targets (corvid2: 43.4% vs Quackle championship, 36.2% vs MAGPIE, at iteration 100 with the 1-tile solver) closed the gap.
 
 ## 18. Advantages
 - **No expert knowledge**: learned from the rules and the word list (plus a simple candidate filter); no human games, no leave table.

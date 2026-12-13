@@ -19,7 +19,8 @@ particle filter**.
 
 The best model is iteration 50: 150,000 self-play games, about 35 hours on one GPU plus 16 CPU
 workers. It plays Quackle's championship player close to even (49.1% over 1,000 games, with a
-1-tile pre-endgame search). It loses clearly to the two engines that simulate every move (Macondo's
+1-tile pre-endgame search; 43.1% with the network alone on the same deals, and later paired tests
+suggest most of that gap is noise). It loses clearly to the two engines that simulate every move (Macondo's
 simming bot 37%, MAGPIE 35%).
 
 ---
@@ -419,6 +420,57 @@ scored −1.6 points, within noise (about ±3). The pre-endgame is a small share
 The network was trained on pegsim-chosen moves for 30 iterations. Network-only results against
 Quackle championship, 600 games each: 44.6, 43.2, 48.7, 45.3, 43.3, 42.3 at iterations 5–30.
 Pooled: **44.6% over 3,600 games**, at most a 2-point gain and not significant.
+
+### Bigger network + opponent-luck targets ("corvid2", trained from scratch)
+
+Same recipe as Corvid, with two changes: a 96 x 8 ResNet (1.89M parameters, 8x Corvid) and an
+opponent-luck control variate in the Q target (adds 100 x the opponent's draw luck on the next
+turn; cuts target variance 41% at lambda 0.7). 16 self-play workers, 100 iterations.
+
+- Network only vs Quackle championship, 600 games per checkpoint: 43-48% from iteration 5 on;
+  iterations 15-95 pooled **45.9% (n = 10,200)** vs 43.1% for Corvid iteration 50. Plateau from
+  about iteration 15: faster learning, at most ~2-3 points higher.
+- Finals with iteration 100 (chosen in advance), moves by spread + 1-tile solver, same deals as Corvid's:
+
+| Opponent | corvid2 it100 | Corvid it50 |
+|---|---|---|
+| Quackle championship, 1,000 games | 43.4% [40.4, 46.5], -5.1 | 49.1% [46.1, 52.2], +7.0 |
+| MAGPIE 10 s/move, 400 games | 36.2% [31.7, 41.1], -27.3 | 37.6% [33.0, 42.5], -21.3 |
+
+The 8x larger network did not close the gap. Without the 1-tile solver, on the same 1,000 deals,
+corvid2 iteration 100 scored **45.0% [41.9, 48.0], -3.9**, so the solver gave corvid2 nothing (-1.6,
+within noise). Corvid's 43.1% -> 49.1% jump with the same solver was therefore mostly noise; the
+paired-position tests below put the solver's true value near +0.7 points.
+
+### Late-game search, paired positions (2026-12-06, Corvid iteration 50, vs Quackle championship)
+
+Each position is replayed once per arm and finished against the championship player, so the
+differences measure the search alone. Script `runs/step123.sh`, results in the pegsim worktree,
+`runs/step123/`.
+
+**Endgame (bag empty, Corvid to move), 2,000 positions.** Current playout (worse of the
+opponent's 2 best replies): 50.1%, +1.6 points.
+
+| Endgame method | Win gain (± SE) | Margin gain | Corvid s/position |
+|---|---|---|---|
+| C++ solver, default budget (width 12, depth 6, 20k nodes) | +0.2 ± 0.3 | +0.7 ± 0.2 | 0.1 |
+| C++ solver, big budget (width 40, depth 12, 400k nodes) | **+0.7 ± 0.3** | **+1.5 ± 0.2** | 1.8 |
+
+**Pre-endgame (1-4 tiles in the bag), 1,229 positions.** No search: 44.7%, -13.5 points.
+
+| Search | Win gain (± SE) | Margin gain | Corvid s/position |
+|---|---|---|---|
+| exact 1-tile solver | +0.7 ± 0.3 (bag 1: +1.6 ± 0.9) | +1.4 ± 0.3 | 1.8 |
+| exact 1-tile + endgame solver (default) | +0.3 ± 0.4 | +1.1 ± 0.3 | 0.6 |
+| exact 1- and 2-tile + endgame solver | +1.2 ± 0.5 | +1.9 ± 0.4 | 6.0 |
+| pegsim at bag <= 4 + endgame solver | **+2.6 ± 0.6** (bag 2-4: +3.0 ± 0.8) | **+4.2 ± 0.7** | 10.6 |
+
+Reading: late-game search is worth a few points, not the whole gap. Simulation to the end
+(pegsim) beats exact enumeration of the bag at 2 tiles, and the big-budget endgame solver adds a
+small, reliable gain. Together they are worth roughly +3-4 win points per game against the
+championship player, which would put Corvid near 47%, but they cannot explain a 25-point-per-game
+deficit to MAGPIE and Macondo's simming bot. An earlier full-game test of the default-budget solver
+on a warm-start model (td4 iteration 85) also showed no gain (48.7% -> 46.9%).
 
 ### Learning curve
 

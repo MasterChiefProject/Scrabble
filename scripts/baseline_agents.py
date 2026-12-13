@@ -5,7 +5,8 @@ placements, own rack only (no draws, no opponent moves); depth 3, beam 6. With n
 placement it falls back to the greedy baseline's exchange/pass choice.
 """
 import sys
-sys.path.insert(0, "/home/dnguyen2/RackZero/python")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
 import numpy as np
 import rackzero.evaluation as ev
@@ -88,7 +89,7 @@ def _dqn():
         module = _current.setdefault("dqn_module", _dqn_module())
         DoubleDQN = module.DoubleDQN
         from scrabble_gym.dqn import dictionary_hash
-        words = Path(os.environ.get("DQN_WORDS", "/home/dnguyen2/RackZero/WOW24v3.zip"))
+        words = Path(os.environ.get("DQN_WORDS", str(Path(__file__).resolve().parents[1] / "WOW24v3.zip")))
         path = Path(os.environ["DQN_CHECKPOINT"])
         expected = dictionary_hash(words)
         if os.environ.get("DQN_ALLOW_LEXICON_MISMATCH"):
